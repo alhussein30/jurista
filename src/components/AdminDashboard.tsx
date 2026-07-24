@@ -1,0 +1,435 @@
+import React, { useState, useEffect } from 'react';
+import { getAllOrders, updateOrderStatus, OrderData } from '../lib/firebase';
+import { Package, Clock, CheckCircle, Search, RefreshCw, ArrowRight, Coffee, Shield, Eye, Lock, LogOut, Copy, Check } from 'lucide-react';
+
+const ADMIN_USER = 'jurista';
+const ADMIN_PASS = 'jurista2026';
+
+const STATUS_CONFIG = {
+  pending: { label: 'قيد الانتظار', color: 'text-amber-400', bg: 'bg-amber-500/10', border: 'border-amber-500/30' },
+  reviewing: { label: 'مراجعة التخصيص', color: 'text-blue-400', bg: 'bg-blue-500/10', border: 'border-blue-500/30' },
+  roasting: { label: 'التحميص والتجهيز', color: 'text-orange-400', bg: 'bg-orange-500/10', border: 'border-orange-500/30' },
+  quality_check: { label: 'فحص الجودة', color: 'text-purple-400', bg: 'bg-purple-500/10', border: 'border-purple-500/30' },
+  shipping: { label: 'جاري الشحن', color: 'text-sky-400', bg: 'bg-sky-500/10', border: 'border-sky-500/30' },
+  delivered: { label: 'تم التوصيل', color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/30' },
+} as const;
+
+const STATUS_ORDER: OrderData['status'][] = ['pending', 'reviewing', 'roasting', 'quality_check', 'shipping', 'delivered'];
+
+function formatWhatsAppNumber(phone: string) {
+  return phone.replace(/[^0-9]/g, '');
+}
+
+interface AdminDashboardProps {
+  onBack: () => void;
+}
+
+export default function AdminDashboard({ onBack }: AdminDashboardProps) {
+  const [authed, setAuthed] = useState(() => sessionStorage.getItem('jurista_admin') === 'true');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
+
+  const [orders, setOrders] = useState<(OrderData & { id: string })[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filterStatus, setFilterStatus] = useState<string>('all');
+  const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
+  const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (username === ADMIN_USER && password === ADMIN_PASS) {
+      sessionStorage.setItem('jurista_admin', 'true');
+      setAuthed(true);
+      setLoginError('');
+    } else {
+      setLoginError('اسم المستخدم أو كلمة المرور غير صحيحة');
+    }
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem('jurista_admin');
+    setAuthed(false);
+    onBack();
+  };
+
+  const fetchOrders = async () => {
+    setLoading(true);
+    try {
+      const data = await getAllOrders();
+      setOrders(data);
+    } catch {
+      setOrders([]);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    if (authed) fetchOrders();
+  }, [authed]);
+
+  const handleStatusChange = async (docId: string, newStatus: OrderData['status']) => {
+    setUpdatingId(docId);
+    try {
+      await updateOrderStatus(docId, newStatus);
+      setOrders(prev => prev.map(o => o.id === docId ? { ...o, status: newStatus } : o));
+    } catch {
+      // silent fail
+    }
+    setUpdatingId(null);
+  };
+
+  const filtered = orders.filter(o => {
+    const matchesSearch = !searchQuery ||
+      o.orderId.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      o.customerName.includes(searchQuery) ||
+      o.phone.includes(searchQuery) ||
+      o.product.includes(searchQuery);
+    const matchesFilter = filterStatus === 'all' || o.status === filterStatus;
+    return matchesSearch && matchesFilter;
+  });
+
+  const stats = {
+    total: orders.length,
+    pending: orders.filter(o => o.status === 'pending').length,
+    inProgress: orders.filter(o => ['reviewing', 'roasting', 'quality_check'].includes(o.status)).length,
+    delivered: orders.filter(o => o.status === 'delivered').length,
+  };
+
+  const formatDate = (timestamp: any) => {
+    if (!timestamp) return '—';
+    const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+    return new Intl.DateTimeFormat('ar-EG', {
+      year: 'numeric', month: 'short', day: 'numeric',
+      hour: '2-digit', minute: '2-digit',
+    }).format(date);
+  };
+
+  // ─── LOGIN SCREEN ─────────────────────────────────────────
+  if (!authed) {
+    return (
+      <div className="w-full min-h-screen bg-[#0d0b09] text-[#f4ebdf] font-sans flex items-center justify-center px-4">
+        <div className="w-full max-w-sm">
+          <div className="rounded-2xl border border-[#bc8a5f]/20 bg-[#130f0c] p-8 shadow-2xl text-center">
+            <div className="w-16 h-16 rounded-full bg-[#bc8a5f]/10 border border-[#bc8a5f]/30 flex items-center justify-center text-[#bc8a5f] mx-auto mb-6">
+              <Lock className="w-8 h-8" />
+            </div>
+            <h2 className="font-display text-xl font-black text-white mb-1">لوحة الإدارة</h2>
+            <p className="text-[10px] text-[#debfa0]/50 font-sans mb-8">Jurista Admin • تسجيل الدخول</p>
+
+            <form onSubmit={handleLogin} className="space-y-4 text-right">
+              {loginError && (
+                <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-400 text-xs text-center">
+                  {loginError}
+                </div>
+              )}
+              <div className="space-y-1.5">
+                <span className="text-xs text-[#debfa0] font-bold block">اسم المستخدم</span>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={e => { setUsername(e.target.value); setLoginError(''); }}
+                  className="w-full bg-[#0d0b09] border border-[#2d231b] focus:border-[#bc8a5f] rounded-xl px-4 py-3 text-white outline-none text-xs transition-colors"
+                  autoFocus
+                />
+              </div>
+              <div className="space-y-1.5">
+                <span className="text-xs text-[#debfa0] font-bold block">كلمة المرور</span>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={e => { setPassword(e.target.value); setLoginError(''); }}
+                  className="w-full bg-[#0d0b09] border border-[#2d231b] focus:border-[#bc8a5f] rounded-xl px-4 py-3 text-white outline-none text-xs transition-colors"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full flex items-center justify-center gap-2 bg-[#bc8a5f] hover:bg-[#a77148] text-neutral-950 font-sans font-bold text-xs py-3.5 rounded-xl cursor-pointer transition-all duration-300 shadow-lg mt-6"
+              >
+                <Lock className="w-4 h-4" />
+                <span>تسجيل الدخول</span>
+              </button>
+            </form>
+
+            <button
+              onClick={onBack}
+              className="mt-6 text-[10px] text-[#debfa0]/40 hover:text-[#bc8a5f] transition-colors cursor-pointer"
+            >
+              العودة للرئيسية
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ─── DASHBOARD ─────────────────────────────────────────────
+  return (
+    <div className="w-full min-h-screen bg-[#0d0b09] text-[#f4ebdf] font-sans pb-20">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 pt-8">
+
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={onBack}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#2d231b] hover:border-[#bc8a5f]/40 hover:text-[#bc8a5f] bg-[#140f0c] text-white/70 transition-all duration-300 text-xs font-bold cursor-pointer group"
+            >
+              <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+              <span>الرئيسية</span>
+            </button>
+            <div>
+              <h1 className="font-display text-2xl md:text-3xl font-black text-white flex items-center gap-3">
+                <Shield className="w-7 h-7 text-[#bc8a5f]" />
+                لوحة إدارة الطلبات
+              </h1>
+              <p className="text-[10px] text-[#debfa0]/50 font-sans mt-1">Jurista Admin Dashboard</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={fetchOrders}
+              disabled={loading}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#bc8a5f]/10 border border-[#bc8a5f]/30 text-[#bc8a5f] text-xs font-bold hover:bg-[#bc8a5f]/20 transition-all cursor-pointer disabled:opacity-50"
+            >
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+              <span>تحديث</span>
+            </button>
+            <button
+              onClick={handleLogout}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold hover:bg-rose-500/20 transition-all cursor-pointer"
+            >
+              <LogOut className="w-4 h-4" />
+              <span>خروج</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Stats Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8">
+          {[
+            { label: 'إجمالي الطلبات', value: stats.total, icon: Package, color: 'text-[#bc8a5f]', bgColor: 'bg-[#bc8a5f]/10', borderColor: 'border-[#bc8a5f]/20' },
+            { label: 'قيد الانتظار', value: stats.pending, icon: Clock, color: 'text-amber-400', bgColor: 'bg-amber-500/10', borderColor: 'border-amber-500/20' },
+            { label: 'قيد التجهيز', value: stats.inProgress, icon: Coffee, color: 'text-orange-400', bgColor: 'bg-orange-500/10', borderColor: 'border-orange-500/20' },
+            { label: 'تم التوصيل', value: stats.delivered, icon: CheckCircle, color: 'text-emerald-400', bgColor: 'bg-emerald-500/10', borderColor: 'border-emerald-500/20' },
+          ].map((stat, i) => (
+            <div key={i} className={`rounded-xl border ${stat.borderColor} ${stat.bgColor} p-4 text-right`}>
+              <div className="flex items-center justify-between mb-2">
+                <stat.icon className={`w-5 h-5 ${stat.color}`} />
+                <span className="text-[9px] text-[#debfa0]/50 font-sans">{stat.label}</span>
+              </div>
+              <span className={`text-2xl font-display font-black ${stat.color}`}>{stat.value}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Search & Filter */}
+        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+          <div className="relative flex-1">
+            <Search className="absolute right-3 top-3 w-4 h-4 text-[#bc8a5f]/50" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              placeholder="بحث برقم الطلب، اسم العميل، أو الهاتف..."
+              className="w-full bg-[#130f0c] border border-[#2d231b] focus:border-[#bc8a5f] rounded-xl pr-10 pl-4 py-3 text-white outline-none text-xs transition-colors"
+            />
+          </div>
+          <select
+            value={filterStatus}
+            onChange={e => setFilterStatus(e.target.value)}
+            className="bg-[#130f0c] border border-[#2d231b] focus:border-[#bc8a5f] rounded-xl px-4 py-3 text-white outline-none text-xs cursor-pointer min-w-[160px]"
+          >
+            <option value="all">جميع الحالات</option>
+            {STATUS_ORDER.map(s => (
+              <option key={s} value={s}>{STATUS_CONFIG[s].label}</option>
+            ))}
+          </select>
+        </div>
+
+        {/* Orders List */}
+        {loading ? (
+          <div className="text-center py-20">
+            <RefreshCw className="w-8 h-8 text-[#bc8a5f] animate-spin mx-auto mb-4" />
+            <p className="text-xs text-[#debfa0]/60">جاري تحميل الطلبات...</p>
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="text-center py-20 rounded-2xl border border-[#2d231b] bg-[#130f0c]">
+            <Package className="w-12 h-12 text-[#bc8a5f]/30 mx-auto mb-4" />
+            <p className="text-sm text-[#debfa0]/60">{orders.length === 0 ? 'لا توجد طلبات بعد' : 'لا توجد نتائج مطابقة'}</p>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {filtered.map(order => {
+              const statusConf = STATUS_CONFIG[order.status];
+              const isExpanded = expandedOrder === order.id;
+              const waNum = formatWhatsAppNumber(order.phone);
+
+              return (
+                <div
+                  key={order.id}
+                  className="rounded-xl border border-[#2d231b] bg-[#130f0c] overflow-hidden transition-all hover:border-[#bc8a5f]/20"
+                >
+                  {/* Order Row */}
+                  <div
+                    className="p-4 md:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 cursor-pointer"
+                    onClick={() => setExpandedOrder(isExpanded ? null : order.id)}
+                  >
+                    {/* Order ID & Status */}
+                    <div className="flex-1 min-w-0 text-right">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="font-mono text-sm text-[#bc8a5f] font-bold">{order.orderId}</span>
+                        <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold ${statusConf.bg} ${statusConf.border} border ${statusConf.color}`}>
+                          {statusConf.label}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#debfa0]/60 truncate flex items-center gap-1.5">
+                        <span>{order.customerName} • {order.phone}</span>
+                        <a
+                          href={`https://wa.me/${waNum}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={e => e.stopPropagation()}
+                          className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#25D366]/20 hover:bg-[#25D366]/40 transition-colors shrink-0"
+                          title="تواصل عبر واتساب"
+                        >
+                          <svg viewBox="0 0 24 24" className="w-3 h-3 fill-[#25D366]">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.7-6.42-1.9l-.147-.094-2.89.968.968-2.89-.094-.147A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
+                          </svg>
+                        </a>
+                      </p>
+                    </div>
+
+                    {/* Product & Qty */}
+                    <div className="text-right sm:text-center shrink-0">
+                      <p className="text-xs font-bold text-white truncate max-w-[200px]">{order.product}</p>
+                      <p className="text-[10px] text-[#debfa0]/50">{order.quantity} عبوة • {order.price}</p>
+                    </div>
+
+                    {/* Date */}
+                    <div className="text-right shrink-0">
+                      <p className="text-[10px] font-mono text-[#debfa0]/40">{formatDate(order.createdAt)}</p>
+                    </div>
+
+                    {/* Expand icon */}
+                    <Eye className={`w-4 h-4 text-[#bc8a5f]/40 shrink-0 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                  </div>
+
+                  {/* Expanded Detail */}
+                  {isExpanded && (
+                    <div className="border-t border-[#2d231b] p-4 md:p-5 bg-[#0f0c0a] animate-[fadeIn_0.2s_ease-out]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-right mb-5">
+                        {[
+                          { label: 'المنتج', value: order.product },
+                          { label: 'المنتج (EN)', value: order.productEnglish },
+                          { label: 'السعر', value: order.price },
+                          { label: 'الكمية', value: `${order.quantity} عبوة` },
+                          { label: 'نوع الطحن', value: order.grind },
+                          { label: 'الإضافات', value: order.additives },
+                          { label: 'اسم العميل', value: order.customerName },
+                          { label: 'ملاحظات', value: order.notes },
+                        ].map((field, i) => (
+                          <div key={i} className="p-3 rounded-lg bg-[#0d0b09] border border-[#2d231b]">
+                            <span className="text-[9px] text-[#debfa0]/50 block mb-1">{field.label}</span>
+                            <span className="text-xs font-bold text-white">{field.value}</span>
+                          </div>
+                        ))}
+                        {/* Phone with WhatsApp */}
+                        <div className="p-3 rounded-lg bg-[#0d0b09] border border-[#2d231b]">
+                          <span className="text-[9px] text-[#debfa0]/50 block mb-1">رقم الهاتف</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-bold text-white">{order.phone}</span>
+                            <a
+                              href={`https://wa.me/${waNum}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] text-[9px] font-bold hover:bg-[#25D366]/20 transition-all"
+                            >
+                              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-[#25D366]">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.7-6.42-1.9l-.147-.094-2.89.968.968-2.89-.094-.147A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
+                              </svg>
+                              <span>واتساب</span>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Copy Tracking Link */}
+                      <div className="border-t border-[#2d231b] pt-4 mb-4">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            const url = `${window.location.origin}${window.location.pathname}#track/${order.orderId}`;
+                            navigator.clipboard.writeText(url).then(() => {
+                              setCopiedId(order.id);
+                              setTimeout(() => setCopiedId(null), 2000);
+                            }).catch(() => {
+                              const ta = document.createElement('textarea');
+                              ta.value = url;
+                              ta.style.position = 'fixed';
+                              ta.style.opacity = '0';
+                              document.body.appendChild(ta);
+                              ta.select();
+                              document.execCommand('copy');
+                              document.body.removeChild(ta);
+                              setCopiedId(order.id);
+                              setTimeout(() => setCopiedId(null), 2000);
+                            });
+                          }}
+                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-xs font-bold transition-all cursor-pointer ${
+                            copiedId === order.id
+                              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                              : 'border-[#2d231b] bg-[#0d0b09] text-[#bc8a5f] hover:border-[#bc8a5f]/30'
+                          }`}
+                        >
+                          {copiedId === order.id ? (
+                            <><Check className="w-3.5 h-3.5" /><span>تم النسخ!</span></>
+                          ) : (
+                            <><Copy className="w-3.5 h-3.5" /><span>نسخ رابط التتبع</span></>
+                          )}
+                        </button>
+                      </div>
+
+                      {/* Status Update */}
+                      <div className="border-t border-[#2d231b] pt-4">
+                        <span className="text-[10px] text-[#debfa0]/50 block mb-3">تحديث حالة الطلب:</span>
+                        <div className="flex flex-wrap gap-2">
+                          {STATUS_ORDER.map(s => {
+                            const conf = STATUS_CONFIG[s];
+                            const isActive = order.status === s;
+                            return (
+                              <button
+                                key={s}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (!isActive) handleStatusChange(order.id, s);
+                                }}
+                                disabled={isActive || updatingId === order.id}
+                                className={`px-3 py-1.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer disabled:cursor-default ${
+                                  isActive
+                                    ? `${conf.bg} ${conf.border} ${conf.color}`
+                                    : 'border-[#2d231b] text-[#debfa0]/40 hover:border-[#bc8a5f]/30 hover:text-[#debfa0]/70'
+                                } ${updatingId === order.id ? 'opacity-50' : ''}`}
+                              >
+                                {conf.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+}

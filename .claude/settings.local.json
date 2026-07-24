@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(./node_modules/.bin/tsc --noEmit)",
+      "PowerShell(node_modules\\\\.bin\\\\tsc --noEmit 2>&1)",
+      "PowerShell(& \".\\\\node_modules\\\\.bin\\\\tsc.cmd\" --noEmit)",
+      "Bash(npx --no-install tsc --noEmit)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" -L \"https://script.google.com/macros/s/AKfycbxq7phYuChVGd3RFYtoh3otvA3lqTqUcYrE-nfOwotBGPCHAH-RI3RBMhvvdstngbd9/exec\")",
+      "Bash(curl -s -L -X POST \"https://script.google.com/macros/s/AKfycbxq7phYuChVGd3RFYtoh3otvA3lqTqUcYrE-nfOwotBGPCHAH-RI3RBMhvvdstngbd9/exec\" -H \"Content-Type: application/json\" -d \"{\\\\\"orderId\\\\\":\\\\\"JOR-TEST-002\\\\\",\\\\\"product\\\\\":\\\\\"test\\\\\",\\\\\"productEnglish\\\\\":\\\\\"test\\\\\",\\\\\"price\\\\\":\\\\\"145\\\\\",\\\\\"quantity\\\\\":1,\\\\\"grind\\\\\":\\\\\"whole\\\\\",\\\\\"additives\\\\\":\\\\\"none\\\\\",\\\\\"customerName\\\\\":\\\\\"test\\\\\",\\\\\"phone\\\\\":\\\\\"123\\\\\",\\\\\"notes\\\\\":\\\\\"test\\\\\",\\\\\"timestamp\\\\\":\\\\\"2026-07-23T12:00:00Z\\\\\"}\")",
+      "Bash(curl -s -L -X POST \"https://script.google.com/macros/s/AKfycbyqfwXf1qtdO2kgKUMDbxS-WwEvnEFCxcg7LKMP5tpZxQevSVGCs8-rYeNd6vlII6Au/exec\" -H \"Content-Type: application/json\" -d \"{\\\\\"orderId\\\\\":\\\\\"JOR-TEST-003\\\\\",\\\\\"product\\\\\":\\\\\"محصول صحوة الفاخر\\\\\",\\\\\"productEnglish\\\\\":\\\\\"Sahwa Premium Roast\\\\\",\\\\\"price\\\\\":\\\\\"145 ر.س\\\\\",\\\\\"quantity\\\\\":1,\\\\\"grind\\\\\":\\\\\"حبوب بن كاملة\\\\\",\\\\\"additives\\\\\":\\\\\"بدون إضافات\\\\\",\\\\\"customerName\\\\\":\\\\\"طلب تجريبي\\\\\",\\\\\"phone\\\\\":\\\\\"+966501234567\\\\\",\\\\\"notes\\\\\":\\\\\"اختبار تلقائي\\\\\",\\\\\"timestamp\\\\\":\\\\\"2026-07-23T12:00:00Z\\\\\"}\")",
+      "Bash(curl -s -L -X POST \"https://script.google.com/macros/s/AKfycbyqfwXf1qtdO2kgKUMDbxS-WwEvnEFCxcg7LKMP5tpZxQevSVGCs8-rYeNd6vlII6AU/exec\" -H \"Content-Type: application/json\" -d \"{\\\\\"orderId\\\\\":\\\\\"JOR-TEST-003\\\\\",\\\\\"product\\\\\":\\\\\"test product\\\\\",\\\\\"productEnglish\\\\\":\\\\\"Test\\\\\",\\\\\"price\\\\\":\\\\\"145\\\\\",\\\\\"quantity\\\\\":1,\\\\\"grind\\\\\":\\\\\"whole\\\\\",\\\\\"additives\\\\\":\\\\\"none\\\\\",\\\\\"customerName\\\\\":\\\\\"test\\\\\",\\\\\"phone\\\\\":\\\\\"123\\\\\",\\\\\"notes\\\\\":\\\\\"test\\\\\",\\\\\"timestamp\\\\\":\\\\\"2026-07-23T12:00:00Z\\\\\"}\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "PowerShell(gh auth status)"
+    ]
+  }
+}

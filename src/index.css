@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;500;600;700;800;900&family=Marcellus&family=Cairo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Amiri", Georgia, serif;
+  --font-display: "Cinzel", "Marcellus", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-gold-50: #fbf7f0;
+  --color-gold-100: #f5edd8;
+  --color-gold-200: #ebd9b4;
+  --color-gold-300: #debfa0;
+  --color-gold-400: #cfa87f;
+  --color-gold-500: #bc8a5f;
+  --color-gold-600: #a77148;
+  --color-gold-700: #8c5a37;
+  --color-gold-800: #704429;
+  --color-gold-900: #492a18;
+  --color-gold-950: #2c160c;
+
+  --color-coffee-dark: #12100e;
+  --color-coffee-light: #fdfbf7;
+}
+
+/* Custom scroll behavior and styling */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-coffee-dark);
+  color: var(--color-gold-100);
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-coffee-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-800);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-500);
+}
+
+/* Text mask utility for text reveal animations */
+.text-mask {
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.text-mask-line {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Base style to prevent FOUC (Flash of Unstyled Content) */
+[data-gsap-load="hidden"] {
+  opacity: 0;
+}
+

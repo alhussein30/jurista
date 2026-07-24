@@ -1,0 +1,6 @@
+{
+  "name": "Jurista Coffee Premium Experience",
+  "description": "تجربة ويب حسية فاخرة لقهوة جوريستا العضوية الممتازة وسلالات البن البركاني النادرة، بتصميم راقٍ وتفاعلي يعكس فن التحميص والتخمير المتقن.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
