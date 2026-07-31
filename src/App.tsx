@@ -170,34 +170,34 @@ export default function App() {
       img.src = src;
     });
 
-    const interval = setInterval(() => {
-      setLoadingProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        // Much faster, highly responsive progress simulation
-        const diff = Math.floor(Math.random() * 15) + 18;
-        const next = Math.min(prev + diff, 100);
+    let start: number | null = null;
+    const totalDuration = 2200;
+    const tick = (now: number) => {
+      if (!start) start = now;
+      const elapsed = now - start;
+      const t = Math.min(elapsed / totalDuration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const progress = Math.round(eased * 100);
 
-        // Dynamic immersive coffee preparation notes
-        if (next < 25) {
-          setLoadingText('دراسة تركيب التربة وقياس غزارة المغذيات مزارع سيدامو...');
-        } else if (next < 50) {
-          setLoadingText('فرز كرزات البن الناضجة يدوياً وتحديد جودة السلالات...');
-        } else if (next < 75) {
-          setLoadingText('ضبط دورة التحميص البطيء المتزنة وتثبيت أسطوانة المحمصة...');
-        } else if (next < 100) {
-          setLoadingText('استخلاص عينات الاختبار العطري وقياس كثافة الكريما...');
-        } else {
-          setLoadingText('جاهز للتحضير والاستخلاص الفاخر');
-        }
+      setLoadingProgress(progress);
 
-        return next;
-      });
-    }, 30); // Accelerated from 90ms to 30ms for extreme snappiness
+      if (progress < 25) {
+        setLoadingText('دراسة تركيب التربة وقياس غزارة المغذيات مزارع سيدامو...');
+      } else if (progress < 50) {
+        setLoadingText('فرز كرزات البن الناضجة يدوياً وتحديد جودة السلالات...');
+      } else if (progress < 75) {
+        setLoadingText('ضبط دورة التحميص البطيء المتزنة وتثبيت أسطوانة المحمصة...');
+      } else if (progress < 100) {
+        setLoadingText('استخلاص عينات الاختبار العطري وقياس كثافة الكريما...');
+      } else {
+        setLoadingText('جاهز للتحضير والاستخلاص الفاخر');
+      }
 
-    return () => clearInterval(interval);
+      if (t < 1) rafId = requestAnimationFrame(tick);
+    };
+    let rafId = requestAnimationFrame(tick);
+
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
   // 2. GSAP SCROLL & TRANSITION ANIMATIONS
@@ -219,46 +219,41 @@ export default function App() {
           }
         });
 
-        // Snappy and elegant scale-up and fade-in of the logo
         masterTl.fromTo(preloaderLogoRef.current,
-          { opacity: 0, scale: 0.94, y: 10 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "power2.out" }
+          { opacity: 0, scale: 0.92, y: 20 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "expo.out" }
         );
 
-        // Slide up the preloader overlay background instantly
+        masterTl.to(preloaderLogoRef.current, {
+          y: -60,
+          opacity: 0,
+          scale: 0.97,
+          duration: 0.8,
+          ease: "power2.inOut"
+        }, "+=0.3");
+
         masterTl.to(preloaderRef.current, {
           yPercent: -100,
-          duration: 0.7,
-          ease: "power3.inOut"
-        }, "+=0.05");
+          duration: 1.0,
+          ease: "power4.inOut"
+        }, "-=0.5");
 
-        // Slide/fade out preloader logo out of viewport quickly
-        masterTl.to(preloaderLogoRef.current, {
-          y: -100,
-          opacity: 0,
-          scale: 0.95,
-          duration: 0.5,
-          ease: "power2.in"
-        }, "<");
-
-        // Heading letters/lines reveal
         masterTl.fromTo(".text-mask-line",
-          { yPercent: 100, opacity: 0 },
-          { 
-            yPercent: 0, 
+          { yPercent: 80, opacity: 0 },
+          {
+            yPercent: 0,
             opacity: 1,
-            duration: 0.5, 
-            ease: "power2.out",
-            stagger: 0.04
+            duration: 0.8,
+            ease: "expo.out",
+            stagger: 0.06
           },
-          "-=0.55"
+          "-=0.6"
         );
 
-        // Fade-in navigation and hero call to action elements
         masterTl.fromTo(".fade-in-element",
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.05 },
-          "-=0.4"
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.08 },
+          "-=0.5"
         );
       } else {
         // Always ensure text and interactive elements are fully visible and active
@@ -275,13 +270,12 @@ export default function App() {
       gsap.set(".hero-slide-1 .product-reveal-content, .hero-slide-3 .product-reveal-content", { x: -20, opacity: 0 });
       gsap.set(".hero-slide-2 .product-reveal-content", { x: 20, opacity: 0 });
 
-      // Slide deck ScrollTrigger pinning and depth scaling transitions
       const deckTl = gsap.timeline({
         scrollTrigger: {
           trigger: heroSectionRef.current,
           start: "top top",
-          end: "+=380%", // Reduced scroll distance for responsive pacing and less scrolling effort
-          scrub: 0.5, // Silk-smooth, tighter responsive scrub tracking to eliminate lag/latency
+          end: "+=400%",
+          scrub: 1.2,
           pin: true,
           anticipatePin: 1
         }
@@ -290,276 +284,236 @@ export default function App() {
       // --- STAGE 0 HOLD: Keep the Home section completely stable and clickable initially ---
       deckTl.to({}, { duration: 1.0 });
 
-      // --- TRANSITION 0 TO 1: Sequential, non-overlapping clean stage transition ---
-      // 1. Fade out current content first
       deckTl.to(".hero-slide-0-content, .hero-slide-0-bg-img, .hero-slide-0-circle", {
         opacity: 0,
-        yPercent: -4,
-        scale: 1.02,
-        duration: 0.45,
-        ease: "power1.inOut"
+        yPercent: -3,
+        scale: 1.03,
+        duration: 0.6,
+        ease: "power2.inOut"
       }, "trans0to1");
 
-      // 2. Instantly toggle visibility at the mid-point to avoid any overlapping elements
       deckTl.to(".hero-slide-0", {
         autoAlpha: 0,
         pointerEvents: "none",
         duration: 0.01
-      }, "trans0to1+=0.5");
+      }, "trans0to1+=0.6");
 
       deckTl.to(".hero-slide-1", {
         autoAlpha: 1,
         pointerEvents: "auto",
         duration: 0.01
-      }, "trans0to1+=0.5");
+      }, "trans0to1+=0.6");
 
-      // 3. Fade in next content cleanly in the second half of the transition
       deckTl.fromTo(".product-slide-inner-1", {
         opacity: 0,
-        scale: 0.96,
-        yPercent: 4
+        scale: 0.94,
+        yPercent: 5
       }, {
         opacity: 1,
         scale: 1,
         yPercent: 0,
-        duration: 0.49,
-        ease: "power1.inOut"
-      }, "trans0to1+=0.51");
+        duration: 0.7,
+        ease: "power2.out"
+      }, "trans0to1+=0.61");
 
       deckTl.fromTo(".hero-slide-1 .product-reveal-img-right", {
-        x: 25,
-        rotate: 1
+        x: 40,
+        rotate: 2,
+        opacity: 0
       }, {
         x: 0,
         rotate: 0,
-        duration: 0.49,
-        ease: "power1.out"
-      }, "trans0to1+=0.51");
+        opacity: 1,
+        duration: 0.8,
+        ease: "power3.out"
+      }, "trans0to1+=0.65");
 
       deckTl.fromTo(".hero-slide-1 .product-reveal-content", {
-        x: -20,
+        x: -30,
         opacity: 0
       }, {
         x: 0,
         opacity: 1,
-        duration: 0.49,
-        ease: "power1.out"
-      }, "trans0to1+=0.51");
+        duration: 0.7,
+        ease: "power3.out"
+      }, "trans0to1+=0.7");
 
       // --- STAGE 1 HOLD: Keep Sahwa slide completely stable and clickable ---
       deckTl.to({}, { duration: 1.5 });
 
-      // --- TRANSITION 1 TO 2: Sequential, non-overlapping clean stage transition ---
-      // 1. Fade out current content first
       deckTl.to(".product-slide-inner-1", {
         opacity: 0,
-        scale: 1.04,
-        yPercent: -4,
-        duration: 0.45,
-        ease: "power1.inOut"
+        scale: 1.03,
+        yPercent: -3,
+        duration: 0.6,
+        ease: "power2.inOut"
       }, "trans1to2");
 
-      // 2. Instantly toggle visibility at the mid-point
       deckTl.to(".hero-slide-1", {
         autoAlpha: 0,
         pointerEvents: "none",
         duration: 0.01
-      }, "trans1to2+=0.5");
+      }, "trans1to2+=0.6");
 
       deckTl.to(".hero-slide-2", {
         autoAlpha: 1,
         pointerEvents: "auto",
         duration: 0.01
-      }, "trans1to2+=0.5");
+      }, "trans1to2+=0.6");
 
-      // 3. Fade in next content cleanly
       deckTl.fromTo(".product-slide-inner-2", {
         opacity: 0,
-        scale: 0.96,
-        yPercent: 4
+        scale: 0.94,
+        yPercent: 5
       }, {
         opacity: 1,
         scale: 1,
         yPercent: 0,
-        duration: 0.49,
-        ease: "power1.inOut"
-      }, "trans1to2+=0.51");
+        duration: 0.7,
+        ease: "power2.out"
+      }, "trans1to2+=0.61");
 
       deckTl.fromTo(".hero-slide-2 .product-reveal-img-left", {
-        x: -25,
-        rotate: -1
+        x: -40,
+        rotate: -2,
+        opacity: 0
       }, {
         x: 0,
         rotate: 0,
-        duration: 0.49,
-        ease: "power1.out"
-      }, "trans1to2+=0.51");
+        opacity: 1,
+        duration: 0.8,
+        ease: "power3.out"
+      }, "trans1to2+=0.65");
 
       deckTl.fromTo(".hero-slide-2 .product-reveal-content", {
-        x: 20,
+        x: 30,
         opacity: 0
       }, {
         x: 0,
         opacity: 1,
-        duration: 0.49,
-        ease: "power1.out"
-      }, "trans1to2+=0.51");
+        duration: 0.7,
+        ease: "power3.out"
+      }, "trans1to2+=0.7");
 
       // --- STAGE 2 HOLD: Keep Malaz slide completely stable and clickable ---
       deckTl.to({}, { duration: 1.5 });
 
-      // --- TRANSITION 2 TO 3: Sequential, non-overlapping clean stage transition ---
-      // 1. Fade out current content first
       deckTl.to(".product-slide-inner-2", {
         opacity: 0,
-        scale: 1.04,
-        yPercent: -4,
-        duration: 0.45,
-        ease: "power1.inOut"
+        scale: 1.03,
+        yPercent: -3,
+        duration: 0.6,
+        ease: "power2.inOut"
       }, "trans2to3");
 
-      // 2. Instantly toggle visibility at the mid-point
       deckTl.to(".hero-slide-2", {
         autoAlpha: 0,
         pointerEvents: "none",
         duration: 0.01
-      }, "trans2to3+=0.5");
+      }, "trans2to3+=0.6");
 
       deckTl.to(".hero-slide-3", {
         autoAlpha: 1,
         pointerEvents: "auto",
         duration: 0.01
-      }, "trans2to3+=0.5");
+      }, "trans2to3+=0.6");
 
-      // 3. Fade in next content cleanly
       deckTl.fromTo(".product-slide-inner-3", {
         opacity: 0,
-        scale: 0.96,
-        yPercent: 4
+        scale: 0.94,
+        yPercent: 5
       }, {
         opacity: 1,
         scale: 1,
         yPercent: 0,
-        duration: 0.49,
-        ease: "power1.inOut"
-      }, "trans2to3+=0.51");
+        duration: 0.7,
+        ease: "power2.out"
+      }, "trans2to3+=0.61");
 
       deckTl.fromTo(".hero-slide-3 .product-reveal-img-right", {
-        x: 25,
-        rotate: 1
+        x: 40,
+        rotate: 2,
+        opacity: 0
       }, {
         x: 0,
         rotate: 0,
-        duration: 0.49,
-        ease: "power1.out"
-      }, "trans2to3+=0.51");
+        opacity: 1,
+        duration: 0.8,
+        ease: "power3.out"
+      }, "trans2to3+=0.65");
 
       deckTl.fromTo(".hero-slide-3 .product-reveal-content", {
-        x: -20,
+        x: -30,
         opacity: 0
       }, {
         x: 0,
         opacity: 1,
-        duration: 0.49,
-        ease: "power1.out"
-      }, "trans2to3+=0.51");
+        duration: 0.7,
+        ease: "power3.out"
+      }, "trans2to3+=0.7");
 
       // --- STAGE 3 HOLD: Keep Athar slide completely stable and clickable ---
       deckTl.to({}, { duration: 1.5 });
 
-      // E. Interactive Story-Scroll Elements (Long scroll triggers)
       if (mainContentRef.current?.querySelector('#story-step-1')) {
         gsap.fromTo("#story-step-1-content",
-          { opacity: 0, x: 50 },
+          { opacity: 0, x: 40, y: 10 },
           {
-            opacity: 1,
-            x: 0,
-            duration: 1.2,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: "#story-step-1",
-              start: "top 75%",
-              toggleActions: "play none none none"
-            }
+            opacity: 1, x: 0, y: 0,
+            duration: 1.4,
+            ease: "expo.out",
+            scrollTrigger: { trigger: "#story-step-1", start: "top 80%", toggleActions: "play none none none" }
           }
         );
         gsap.fromTo("#story-step-1-img",
-          { opacity: 0, scale: 0.9, x: -60 },
+          { opacity: 0, scale: 0.92, x: -40 },
           {
-            opacity: 1,
-            scale: 1,
-            x: 0,
-            duration: 1.4,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: "#story-step-1",
-              start: "top 75%",
-              toggleActions: "play none none none"
-            }
+            opacity: 1, scale: 1, x: 0,
+            duration: 1.6,
+            ease: "expo.out",
+            scrollTrigger: { trigger: "#story-step-1", start: "top 80%", toggleActions: "play none none none" }
           }
         );
       }
 
       if (mainContentRef.current?.querySelector('#story-step-2')) {
         gsap.fromTo("#story-step-2-content",
-          { opacity: 0, x: -50 },
+          { opacity: 0, x: -40, y: 10 },
           {
-            opacity: 1,
-            x: 0,
-            duration: 1.2,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: "#story-step-2",
-              start: "top 75%",
-              toggleActions: "play none none none"
-            }
+            opacity: 1, x: 0, y: 0,
+            duration: 1.4,
+            ease: "expo.out",
+            scrollTrigger: { trigger: "#story-step-2", start: "top 80%", toggleActions: "play none none none" }
           }
         );
         gsap.fromTo("#story-step-2-img",
-          { opacity: 0, scale: 0.9, x: 60 },
+          { opacity: 0, scale: 0.92, x: 40 },
           {
-            opacity: 1,
-            scale: 1,
-            x: 0,
-            duration: 1.4,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: "#story-step-2",
-              start: "top 75%",
-              toggleActions: "play none none none"
-            }
+            opacity: 1, scale: 1, x: 0,
+            duration: 1.6,
+            ease: "expo.out",
+            scrollTrigger: { trigger: "#story-step-2", start: "top 80%", toggleActions: "play none none none" }
           }
         );
       }
 
       if (mainContentRef.current?.querySelector('#story-step-3')) {
         gsap.fromTo("#story-step-3-content",
-          { opacity: 0, y: 50 },
+          { opacity: 0, y: 40 },
           {
-            opacity: 1,
-            y: 0,
-            duration: 1.2,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: "#story-step-3",
-              start: "top 75%",
-              toggleActions: "play none none none"
-            }
+            opacity: 1, y: 0,
+            duration: 1.4,
+            ease: "expo.out",
+            scrollTrigger: { trigger: "#story-step-3", start: "top 80%", toggleActions: "play none none none" }
           }
         );
         gsap.fromTo("#story-step-3-img",
-          { opacity: 0, scale: 0.85, y: 70 },
+          { opacity: 0, scale: 0.9, y: 50 },
           {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            duration: 1.4,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: "#story-step-3",
-              start: "top 75%",
-              toggleActions: "play none none none"
-            }
+            opacity: 1, scale: 1, y: 0,
+            duration: 1.6,
+            ease: "expo.out",
+            scrollTrigger: { trigger: "#story-step-3", start: "top 80%", toggleActions: "play none none none" }
           }
         );
       }
@@ -639,7 +593,7 @@ export default function App() {
             <div className="w-64 h-[3px] bg-[#16120f] border border-[#253d5a] rounded-full overflow-hidden mb-4 relative">
               <div 
                 ref={preloaderBarRef}
-                className="h-full bg-gradient-to-l from-[#ebd9b4] to-[#C5A059] transition-all duration-100 ease-out"
+                className="h-full bg-gradient-to-l from-[#ebd9b4] to-[#C5A059] transition-all duration-300 ease-out"
                 style={{ width: `${loadingProgress}%` }}
               ></div>
             </div>
