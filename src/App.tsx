@@ -37,7 +37,6 @@ import CuratedCollection from './components/CuratedCollection';
 import ProductCustomizationPage from './components/ProductCustomizationPage';
 import AdminDashboard from './components/AdminDashboard';
 import CommentsSection from './components/CommentsSection';
-import CoffeePourAnimation from './components/CoffeePourAnimation';
 
 // Import static data
 import { productsData } from './data/coffeeData';
@@ -1052,16 +1051,19 @@ export default function App() {
             
             {/* Slide 0: INTRO HERO SLIDE */}
             <div className="hero-slide-0 absolute inset-0 w-full h-full flex flex-col justify-center items-center px-6 py-12 md:py-24 overflow-hidden">
-              {/* Full page background with parallax zoom */}
+              {/* Full page video background */}
               <div className="absolute inset-0 z-0 overflow-hidden">
-                <img 
-                  src={luxuryCoffeeBg} 
-                  alt="سلالات بن جوريستا الفاخرة - صحوة وملاذ وأثر" 
-                  referrerPolicy="no-referrer"
-                  className="hero-slide-0-bg-img w-full h-full object-cover will-change-transform opacity-[0.42] scale-110"
-                />
-                <div className="absolute inset-0 bg-black/35"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-[#0f1e30]/90 via-transparent to-[#0f1e30]"></div>
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="hero-slide-0-bg-img w-full h-full object-cover will-change-transform opacity-[0.5] scale-110"
+                >
+                  <source src="/hero-video.mp4" type="video/mp4" />
+                </video>
+                <div className="absolute inset-0 bg-black/30"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0f1e30]/85 via-transparent to-[#0f1e30]"></div>
               </div>
 
               {/* Circular rotating text */}
@@ -1132,11 +1134,6 @@ export default function App() {
                     </span>
                     <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A059] animate-pulse" />
                   </div>
-                </div>
-
-                {/* Coffee Pour Animation */}
-                <div className="fade-in-element mb-6 sm:mb-10 md:mb-14 flex justify-center">
-                  <CoffeePourAnimation />
                 </div>
 
                 {/* Description Subtitle */}
