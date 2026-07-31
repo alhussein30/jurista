@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { getAllOrders, getArchivedOrders, updateOrderStatus, archiveOrder, restoreOrder, OrderData } from '../lib/firebase';
-import { Package, Clock, CheckCircle, Search, RefreshCw, ArrowRight, Coffee, Shield, Eye, Lock, LogOut, Copy, Check, Archive, RotateCcw } from 'lucide-react';
+import { getAllOrders, getArchivedOrders, updateOrderStatus, archiveOrder, restoreOrder, OrderData, getAllComments, deleteComment, CommentData } from '../lib/firebase';
+import { Package, Clock, CheckCircle, Search, RefreshCw, ArrowRight, Coffee, Shield, Eye, Lock, LogOut, Copy, Check, Archive, RotateCcw, MessageSquare, Trash2, Star, User } from 'lucide-react';
 
 const ADMIN_USER = 'jurista';
 const ADMIN_PASS = 'jurista2026';
@@ -39,9 +39,12 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [archivingId, setArchivingId] = useState<string | null>(null);
   const [confirmArchiveId, setConfirmArchiveId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'orders' | 'archive'>('orders');
+  const [activeTab, setActiveTab] = useState<'orders' | 'archive' | 'comments'>('orders');
   const [archivedOrders, setArchivedOrders] = useState<(OrderData & { id: string })[]>([]);
   const [restoringId, setRestoringId] = useState<string | null>(null);
+  const [comments, setComments] = useState<(CommentData & { id: string })[]>([]);
+  const [deletingCommentId, setDeletingCommentId] = useState<string | null>(null);
+  const [confirmDeleteCommentId, setConfirmDeleteCommentId] = useState<string | null>(null);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,12 +66,14 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
   const fetchOrders = async () => {
     setLoading(true);
     try {
-      const [active, archived] = await Promise.all([getAllOrders(), getArchivedOrders()]);
+      const [active, archived, cmts] = await Promise.all([getAllOrders(), getArchivedOrders(), getAllComments()]);
       setOrders(active);
       setArchivedOrders(archived);
+      setComments(cmts);
     } catch {
       setOrders([]);
       setArchivedOrders([]);
+      setComments([]);
     }
     setLoading(false);
   };
@@ -115,6 +120,18 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
       // silent fail
     }
     setRestoringId(null);
+  };
+
+  const handleDeleteComment = async (docId: string) => {
+    setDeletingCommentId(docId);
+    try {
+      await deleteComment(docId);
+      setComments(prev => prev.filter(c => c.id !== docId));
+    } catch {
+      // silent
+    }
+    setDeletingCommentId(null);
+    setConfirmDeleteCommentId(null);
   };
 
   const filtered = orders.filter(o => {
@@ -291,9 +308,107 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
               activeTab === 'archive' ? 'bg-neutral-950/20 text-[#1A2E44]' : 'bg-[#C5A059]/10 text-[#C5A059]'
             }`}>{archivedOrders.length}</span>
           </button>
+          <button
+            onClick={() => setActiveTab('comments')}
+            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'comments'
+                ? 'bg-[#C5A059] text-[#1A2E44]'
+                : 'bg-[#1A2E44] border border-[#253d5a] text-[#d4c49a]/60 hover:border-[#C5A059]/30'
+            }`}
+          >
+            <MessageSquare className="w-4 h-4" />
+            <span>التعليقات</span>
+            <span className={`px-1.5 py-0.5 rounded-md text-[9px] font-bold ${
+              activeTab === 'comments' ? 'bg-neutral-950/20 text-[#1A2E44]' : 'bg-[#C5A059]/10 text-[#C5A059]'
+            }`}>{comments.length}</span>
+          </button>
         </div>
 
-        {activeTab === 'archive' ? (
+        {activeTab === 'comments' ? (
+          /* ─── COMMENTS VIEW ─────────────────────────────────────── */
+          loading ? (
+            <div className="text-center py-20">
+              <RefreshCw className="w-8 h-8 text-[#C5A059] animate-spin mx-auto mb-4" />
+              <p className="text-xs text-[#d4c49a]/60">جاري تحميل التعليقات...</p>
+            </div>
+          ) : comments.length === 0 ? (
+            <div className="text-center py-20 rounded-2xl border border-[#253d5a] bg-[#1A2E44]">
+              <MessageSquare className="w-12 h-12 text-[#C5A059]/30 mx-auto mb-4" />
+              <p className="text-sm text-[#d4c49a]/60">لا توجد تعليقات بعد</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {comments.map(c => (
+                <div
+                  key={c.id}
+                  className="rounded-xl border border-[#253d5a] bg-[#1A2E44] p-4 md:p-5"
+                >
+                  <div className="flex flex-col sm:flex-row items-start gap-4">
+                    {/* Photo */}
+                    {c.photoUrl ? (
+                      <img src={c.photoUrl} alt="صورة" className="w-16 h-16 rounded-lg object-cover border border-[#253d5a] shrink-0" />
+                    ) : (
+                      <div className="w-16 h-16 rounded-lg bg-[#0f1e30] border border-[#253d5a] flex items-center justify-center shrink-0">
+                        <User className="w-6 h-6 text-[#C5A059]/30" />
+                      </div>
+                    )}
+
+                    {/* Content */}
+                    <div className="flex-1 min-w-0 text-right">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-sm font-bold text-[#C5A059]">@{c.name}</span>
+                        <div className="flex gap-0.5">
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <Star
+                              key={i}
+                              className={`w-3 h-3 ${i < c.rating ? 'text-amber-500 fill-amber-500' : 'text-[#253d5a]'}`}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-[9px] font-mono text-[#d4c49a]/40">{formatDate(c.createdAt)}</span>
+                      </div>
+                      <p className="text-xs text-[#d4c49a]/80 leading-relaxed">{c.comment}</p>
+                    </div>
+
+                    {/* Delete */}
+                    <div className="shrink-0">
+                      {confirmDeleteCommentId === c.id ? (
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() => handleDeleteComment(c.id)}
+                            disabled={deletingCommentId === c.id}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-400 text-[10px] font-bold hover:bg-rose-500/30 transition-all cursor-pointer disabled:opacity-50"
+                          >
+                            {deletingCommentId === c.id ? (
+                              <RefreshCw className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <Trash2 className="w-3 h-3" />
+                            )}
+                            <span>حذف</span>
+                          </button>
+                          <button
+                            onClick={() => setConfirmDeleteCommentId(null)}
+                            className="inline-flex items-center px-3 py-1.5 rounded-lg border border-[#253d5a] text-[#d4c49a]/60 text-[10px] font-bold hover:border-[#C5A059]/30 transition-all cursor-pointer"
+                          >
+                            إلغاء
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => setConfirmDeleteCommentId(c.id)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/20 bg-rose-500/5 text-rose-400/70 text-[10px] font-bold hover:bg-rose-500/10 hover:border-rose-500/40 hover:text-rose-400 transition-all cursor-pointer"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                          <span>حذف</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        ) : activeTab === 'archive' ? (
           /* ─── ARCHIVE VIEW ─────────────────────────────────────── */
           loading ? (
             <div className="text-center py-20">

@@ -16,3 +16,12 @@ export interface Testimonial {
   quote: string;
   rating: number;
 }
+
+export interface Comment {
+  id: string;
+  name: string;
+  comment: string;
+  photoUrl?: string;
+  rating: number;
+  createdAt: any;
+}

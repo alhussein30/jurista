@@ -7,7 +7,6 @@ import {
   ChevronDown,
   Sparkles,
   Star,
-  Quote,
   Compass,
   Menu,
   X,
@@ -37,9 +36,10 @@ import joristaPaperCup from './assets/images/jorista_paper_cup_1784648948524.jpg
 import CuratedCollection from './components/CuratedCollection';
 import ProductCustomizationPage from './components/ProductCustomizationPage';
 import AdminDashboard from './components/AdminDashboard';
+import CommentsSection from './components/CommentsSection';
 
 // Import static data
-import { testimonialsData, productsData } from './data/coffeeData';
+import { productsData } from './data/coffeeData';
 import { Product } from './types';
 import { searchOrders, getOrderByOrderId, OrderData } from './lib/firebase';
 
@@ -690,7 +690,7 @@ export default function App() {
                 { id: 'hero', label: 'الرئيسية' },
                 { id: 'journey', label: 'رحلة الحواس والبيانات' },
                 { id: 'curated-collection', label: 'المقتنيات الحصرية' },
-                { id: 'testimonials', label: 'آراء النخبة' },
+                { id: 'comments', label: 'آراء العملاء' },
               ].map(link => (
                 <a
                   key={link.id}
@@ -801,7 +801,7 @@ export default function App() {
                 { id: 'hero', label: 'الرئيسية' },
                 { id: 'journey', label: 'رحلة الحواس والبيانات' },
                 { id: 'curated-collection', label: 'المقتنيات الحصرية' },
-                { id: 'testimonials', label: 'آراء النخبة' },
+                { id: 'comments', label: 'آراء العملاء' },
               ].map(link => (
                 <a
                   key={link.id}
@@ -1582,54 +1582,9 @@ export default function App() {
         <CuratedCollection onOrderProduct={handleOpenProductOrder} />
 
         {/* ========================================================== */}
-        {/* TESTIMONIALS SECTION                                       */}
+        {/* COMMENTS SECTION                                           */}
         {/* ========================================================== */}
-        <section id="testimonials" className="py-24 md:py-32 px-6 bg-[#0f1e30] relative">
-          <div className="max-w-7xl mx-auto">
-            
-            {/* Header */}
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="font-sans text-xs tracking-[0.22em] text-[#C5A059] uppercase block mb-3 font-bold">
-                • شهادات خبراء الحواس والتقييم •
-              </span>
-              <h2 className="font-display text-3xl md:text-5xl font-black text-white leading-tight">
-                آراء ذواقة النخبة لقهوة جوريستا
-              </h2>
-              <div className="w-12 h-px bg-[#C5A059] mx-auto my-5"></div>
-            </div>
-
-            {/* Testimonials grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-right">
-              {testimonialsData.map((t) => (
-                <div 
-                  key={t.id} 
-                  className="p-6 md:p-8 rounded-2xl bg-[#152538] border border-[#253d5a] relative flex flex-col justify-between shadow-2xl group hover:border-[#C5A059]/30 transition-all duration-300"
-                >
-                  <Quote className="w-10 h-10 text-[#C5A059]/10 absolute top-6 left-6" />
-                  
-                  <div className="space-y-4">
-                    {/* Stars */}
-                    <div className="flex gap-0.5">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                      ))}
-                    </div>
-                    
-                    <p className="font-sans text-xs md:text-sm text-[#d4c49a]/80 leading-relaxed font-light italic">
-                      "{t.quote}"
-                    </p>
-                  </div>
-
-                  <div className="pt-6 border-t border-[#253d5a] mt-6">
-                    <h4 className="font-sans font-bold text-white text-sm">{t.name}</h4>
-                    <p className="font-sans text-[10px] text-[#C5A059] mt-1 font-semibold leading-relaxed">{t.role}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-          </div>
-        </section>
+        <CommentsSection />
 
         {/* ========================================================== */}
         {/* FOOTER                                                     */}

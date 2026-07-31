@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, query, orderBy, where, Timestamp } from 'firebase/firestore';
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, where, Timestamp } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: "AIzaSyAXGqd2azl2egzc8eEGHsl-NZ7lalrmybM",
@@ -82,4 +82,29 @@ export async function searchOrders(term: string): Promise<(OrderData & { id: str
       o.orderId.toLowerCase() === t ||
       o.phone.includes(t)
     );
+}
+
+export interface CommentData {
+  name: string;
+  comment: string;
+  photoUrl?: string;
+  rating: number;
+  createdAt: Timestamp;
+}
+
+export async function submitComment(data: Omit<CommentData, 'createdAt'>) {
+  return addDoc(collection(db, 'comments'), {
+    ...data,
+    createdAt: Timestamp.now(),
+  });
+}
+
+export async function getAllComments(): Promise<(CommentData & { id: string })[]> {
+  const q = query(collection(db, 'comments'), orderBy('createdAt', 'desc'));
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map(d => ({ id: d.id, ...d.data() } as CommentData & { id: string }));
+}
+
+export async function deleteComment(docId: string) {
+  return deleteDoc(doc(db, 'comments', docId));
 }
