@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { getAllOrders, updateOrderStatus, OrderData } from '../lib/firebase';
-import { Package, Clock, CheckCircle, Search, RefreshCw, ArrowRight, Coffee, Shield, Eye, Lock, LogOut, Copy, Check } from 'lucide-react';
+import { getAllOrders, getArchivedOrders, updateOrderStatus, archiveOrder, restoreOrder, OrderData } from '../lib/firebase';
+import { Package, Clock, CheckCircle, Search, RefreshCw, ArrowRight, Coffee, Shield, Eye, Lock, LogOut, Copy, Check, Archive, RotateCcw } from 'lucide-react';
 
 const ADMIN_USER = 'jurista';
 const ADMIN_PASS = 'jurista2026';
@@ -37,6 +37,11 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
   const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [archivingId, setArchivingId] = useState<string | null>(null);
+  const [confirmArchiveId, setConfirmArchiveId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'orders' | 'archive'>('orders');
+  const [archivedOrders, setArchivedOrders] = useState<(OrderData & { id: string })[]>([]);
+  const [restoringId, setRestoringId] = useState<string | null>(null);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,10 +63,12 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
   const fetchOrders = async () => {
     setLoading(true);
     try {
-      const data = await getAllOrders();
-      setOrders(data);
+      const [active, archived] = await Promise.all([getAllOrders(), getArchivedOrders()]);
+      setOrders(active);
+      setArchivedOrders(archived);
     } catch {
       setOrders([]);
+      setArchivedOrders([]);
     }
     setLoading(false);
   };
@@ -79,6 +86,35 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
       // silent fail
     }
     setUpdatingId(null);
+  };
+
+  const handleArchive = async (docId: string) => {
+    setArchivingId(docId);
+    try {
+      await archiveOrder(docId);
+      const order = orders.find(o => o.id === docId);
+      setOrders(prev => prev.filter(o => o.id !== docId));
+      if (order) setArchivedOrders(prev => [{ ...order, archived: true }, ...prev]);
+      setExpandedOrder(null);
+    } catch {
+      // silent fail
+    }
+    setArchivingId(null);
+    setConfirmArchiveId(null);
+  };
+
+  const handleRestore = async (docId: string) => {
+    setRestoringId(docId);
+    try {
+      await restoreOrder(docId);
+      const order = archivedOrders.find(o => o.id === docId);
+      setArchivedOrders(prev => prev.filter(o => o.id !== docId));
+      if (order) setOrders(prev => [{ ...order, archived: false }, ...prev]);
+      setExpandedOrder(null);
+    } catch {
+      // silent fail
+    }
+    setRestoringId(null);
   };
 
   const filtered = orders.filter(o => {
@@ -110,14 +146,14 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
   // ─── LOGIN SCREEN ─────────────────────────────────────────
   if (!authed) {
     return (
-      <div className="w-full min-h-screen bg-[#0d0b09] text-[#f4ebdf] font-sans flex items-center justify-center px-4">
+      <div className="w-full min-h-screen bg-[#0f1e30] text-[#F5F1E6] font-sans flex items-center justify-center px-4">
         <div className="w-full max-w-sm">
-          <div className="rounded-2xl border border-[#bc8a5f]/20 bg-[#130f0c] p-8 shadow-2xl text-center">
-            <div className="w-16 h-16 rounded-full bg-[#bc8a5f]/10 border border-[#bc8a5f]/30 flex items-center justify-center text-[#bc8a5f] mx-auto mb-6">
+          <div className="rounded-2xl border border-[#C5A059]/20 bg-[#1A2E44] p-8 shadow-2xl text-center">
+            <div className="w-16 h-16 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 flex items-center justify-center text-[#C5A059] mx-auto mb-6">
               <Lock className="w-8 h-8" />
             </div>
             <h2 className="font-display text-xl font-black text-white mb-1">لوحة الإدارة</h2>
-            <p className="text-[10px] text-[#debfa0]/50 font-sans mb-8">Jurista Admin • تسجيل الدخول</p>
+            <p className="text-[10px] text-[#d4c49a]/50 font-sans mb-8">Jurista Admin • تسجيل الدخول</p>
 
             <form onSubmit={handleLogin} className="space-y-4 text-right">
               {loginError && (
@@ -126,27 +162,27 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                 </div>
               )}
               <div className="space-y-1.5">
-                <span className="text-xs text-[#debfa0] font-bold block">اسم المستخدم</span>
+                <span className="text-xs text-[#d4c49a] font-bold block">اسم المستخدم</span>
                 <input
                   type="text"
                   value={username}
                   onChange={e => { setUsername(e.target.value); setLoginError(''); }}
-                  className="w-full bg-[#0d0b09] border border-[#2d231b] focus:border-[#bc8a5f] rounded-xl px-4 py-3 text-white outline-none text-xs transition-colors"
+                  className="w-full bg-[#0f1e30] border border-[#253d5a] focus:border-[#C5A059] rounded-xl px-4 py-3 text-white outline-none text-xs transition-colors"
                   autoFocus
                 />
               </div>
               <div className="space-y-1.5">
-                <span className="text-xs text-[#debfa0] font-bold block">كلمة المرور</span>
+                <span className="text-xs text-[#d4c49a] font-bold block">كلمة المرور</span>
                 <input
                   type="password"
                   value={password}
                   onChange={e => { setPassword(e.target.value); setLoginError(''); }}
-                  className="w-full bg-[#0d0b09] border border-[#2d231b] focus:border-[#bc8a5f] rounded-xl px-4 py-3 text-white outline-none text-xs transition-colors"
+                  className="w-full bg-[#0f1e30] border border-[#253d5a] focus:border-[#C5A059] rounded-xl px-4 py-3 text-white outline-none text-xs transition-colors"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 bg-[#bc8a5f] hover:bg-[#a77148] text-neutral-950 font-sans font-bold text-xs py-3.5 rounded-xl cursor-pointer transition-all duration-300 shadow-lg mt-6"
+                className="w-full flex items-center justify-center gap-2 bg-[#C5A059] hover:bg-[#a88a3a] text-[#1A2E44] font-sans font-bold text-xs py-3.5 rounded-xl cursor-pointer transition-all duration-300 shadow-lg mt-6"
               >
                 <Lock className="w-4 h-4" />
                 <span>تسجيل الدخول</span>
@@ -155,7 +191,7 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
 
             <button
               onClick={onBack}
-              className="mt-6 text-[10px] text-[#debfa0]/40 hover:text-[#bc8a5f] transition-colors cursor-pointer"
+              className="mt-6 text-[10px] text-[#d4c49a]/40 hover:text-[#C5A059] transition-colors cursor-pointer"
             >
               العودة للرئيسية
             </button>
@@ -167,7 +203,7 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
 
   // ─── DASHBOARD ─────────────────────────────────────────────
   return (
-    <div className="w-full min-h-screen bg-[#0d0b09] text-[#f4ebdf] font-sans pb-20">
+    <div className="w-full min-h-screen bg-[#0f1e30] text-[#F5F1E6] font-sans pb-20">
       <div className="max-w-7xl mx-auto px-4 md:px-6 pt-8">
 
         {/* Header */}
@@ -175,24 +211,24 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
           <div className="flex items-center gap-4">
             <button
               onClick={onBack}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#2d231b] hover:border-[#bc8a5f]/40 hover:text-[#bc8a5f] bg-[#140f0c] text-white/70 transition-all duration-300 text-xs font-bold cursor-pointer group"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#253d5a] hover:border-[#C5A059]/40 hover:text-[#C5A059] bg-[#1A2E44] text-white/70 transition-all duration-300 text-xs font-bold cursor-pointer group"
             >
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
               <span>الرئيسية</span>
             </button>
             <div>
               <h1 className="font-display text-2xl md:text-3xl font-black text-white flex items-center gap-3">
-                <Shield className="w-7 h-7 text-[#bc8a5f]" />
+                <Shield className="w-7 h-7 text-[#C5A059]" />
                 لوحة إدارة الطلبات
               </h1>
-              <p className="text-[10px] text-[#debfa0]/50 font-sans mt-1">Jurista Admin Dashboard</p>
+              <p className="text-[10px] text-[#d4c49a]/50 font-sans mt-1">Jurista Admin Dashboard</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <button
               onClick={fetchOrders}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#bc8a5f]/10 border border-[#bc8a5f]/30 text-[#bc8a5f] text-xs font-bold hover:bg-[#bc8a5f]/20 transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#C5A059] text-xs font-bold hover:bg-[#C5A059]/20 transition-all cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               <span>تحديث</span>
@@ -210,7 +246,7 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
         {/* Stats Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8">
           {[
-            { label: 'إجمالي الطلبات', value: stats.total, icon: Package, color: 'text-[#bc8a5f]', bgColor: 'bg-[#bc8a5f]/10', borderColor: 'border-[#bc8a5f]/20' },
+            { label: 'إجمالي الطلبات', value: stats.total, icon: Package, color: 'text-[#C5A059]', bgColor: 'bg-[#C5A059]/10', borderColor: 'border-[#C5A059]/20' },
             { label: 'قيد الانتظار', value: stats.pending, icon: Clock, color: 'text-amber-400', bgColor: 'bg-amber-500/10', borderColor: 'border-amber-500/20' },
             { label: 'قيد التجهيز', value: stats.inProgress, icon: Coffee, color: 'text-orange-400', bgColor: 'bg-orange-500/10', borderColor: 'border-orange-500/20' },
             { label: 'تم التوصيل', value: stats.delivered, icon: CheckCircle, color: 'text-emerald-400', bgColor: 'bg-emerald-500/10', borderColor: 'border-emerald-500/20' },
@@ -218,29 +254,120 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
             <div key={i} className={`rounded-xl border ${stat.borderColor} ${stat.bgColor} p-4 text-right`}>
               <div className="flex items-center justify-between mb-2">
                 <stat.icon className={`w-5 h-5 ${stat.color}`} />
-                <span className="text-[9px] text-[#debfa0]/50 font-sans">{stat.label}</span>
+                <span className="text-[9px] text-[#d4c49a]/50 font-sans">{stat.label}</span>
               </div>
               <span className={`text-2xl font-display font-black ${stat.color}`}>{stat.value}</span>
             </div>
           ))}
         </div>
 
+        {/* Tabs */}
+        <div className="flex gap-2 mb-6">
+          <button
+            onClick={() => setActiveTab('orders')}
+            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'orders'
+                ? 'bg-[#C5A059] text-[#1A2E44]'
+                : 'bg-[#1A2E44] border border-[#253d5a] text-[#d4c49a]/60 hover:border-[#C5A059]/30'
+            }`}
+          >
+            <Package className="w-4 h-4" />
+            <span>الطلبات النشطة</span>
+            <span className={`px-1.5 py-0.5 rounded-md text-[9px] font-bold ${
+              activeTab === 'orders' ? 'bg-neutral-950/20 text-[#1A2E44]' : 'bg-[#C5A059]/10 text-[#C5A059]'
+            }`}>{orders.length}</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('archive')}
+            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'archive'
+                ? 'bg-[#C5A059] text-[#1A2E44]'
+                : 'bg-[#1A2E44] border border-[#253d5a] text-[#d4c49a]/60 hover:border-[#C5A059]/30'
+            }`}
+          >
+            <Archive className="w-4 h-4" />
+            <span>الأرشيف</span>
+            <span className={`px-1.5 py-0.5 rounded-md text-[9px] font-bold ${
+              activeTab === 'archive' ? 'bg-neutral-950/20 text-[#1A2E44]' : 'bg-[#C5A059]/10 text-[#C5A059]'
+            }`}>{archivedOrders.length}</span>
+          </button>
+        </div>
+
+        {activeTab === 'archive' ? (
+          /* ─── ARCHIVE VIEW ─────────────────────────────────────── */
+          loading ? (
+            <div className="text-center py-20">
+              <RefreshCw className="w-8 h-8 text-[#C5A059] animate-spin mx-auto mb-4" />
+              <p className="text-xs text-[#d4c49a]/60">جاري تحميل الأرشيف...</p>
+            </div>
+          ) : archivedOrders.length === 0 ? (
+            <div className="text-center py-20 rounded-2xl border border-[#253d5a] bg-[#1A2E44]">
+              <Archive className="w-12 h-12 text-[#C5A059]/30 mx-auto mb-4" />
+              <p className="text-sm text-[#d4c49a]/60">لا توجد طلبات مؤرشفة</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {archivedOrders.map(order => {
+                const statusConf = STATUS_CONFIG[order.status];
+                return (
+                  <div
+                    key={order.id}
+                    className="rounded-xl border border-[#253d5a] bg-[#1A2E44] p-4 md:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 opacity-70"
+                  >
+                    <div className="flex-1 min-w-0 text-right">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="font-mono text-sm text-[#C5A059] font-bold">{order.orderId}</span>
+                        <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold ${statusConf.bg} ${statusConf.border} border ${statusConf.color}`}>
+                          {statusConf.label}
+                        </span>
+                        <span className="text-[9px] px-2 py-0.5 rounded-full font-bold bg-[#253d5a] border border-[#253d5a] text-[#d4c49a]/50">
+                          مؤرشف
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#d4c49a]/60">{order.customerName} • {order.phone}</p>
+                    </div>
+                    <div className="text-right sm:text-center shrink-0">
+                      <p className="text-xs font-bold text-white truncate max-w-[200px]">{order.product}</p>
+                      <p className="text-[10px] text-[#d4c49a]/50">{order.quantity} عبوة • {order.price}</p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="text-[10px] font-mono text-[#d4c49a]/40">{formatDate(order.createdAt)}</p>
+                    </div>
+                    <button
+                      onClick={() => handleRestore(order.id)}
+                      disabled={restoringId === order.id}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold hover:bg-emerald-500/20 transition-all cursor-pointer disabled:opacity-50 shrink-0"
+                    >
+                      {restoringId === order.id ? (
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <RotateCcw className="w-3.5 h-3.5" />
+                      )}
+                      <span>استعادة</span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )
+        ) : (
+        <>
         {/* Search & Filter */}
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="relative flex-1">
-            <Search className="absolute right-3 top-3 w-4 h-4 text-[#bc8a5f]/50" />
+            <Search className="absolute right-3 top-3 w-4 h-4 text-[#C5A059]/50" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="بحث برقم الطلب، اسم العميل، أو الهاتف..."
-              className="w-full bg-[#130f0c] border border-[#2d231b] focus:border-[#bc8a5f] rounded-xl pr-10 pl-4 py-3 text-white outline-none text-xs transition-colors"
+              className="w-full bg-[#1A2E44] border border-[#253d5a] focus:border-[#C5A059] rounded-xl pr-10 pl-4 py-3 text-white outline-none text-xs transition-colors"
             />
           </div>
           <select
             value={filterStatus}
             onChange={e => setFilterStatus(e.target.value)}
-            className="bg-[#130f0c] border border-[#2d231b] focus:border-[#bc8a5f] rounded-xl px-4 py-3 text-white outline-none text-xs cursor-pointer min-w-[160px]"
+            className="bg-[#1A2E44] border border-[#253d5a] focus:border-[#C5A059] rounded-xl px-4 py-3 text-white outline-none text-xs cursor-pointer min-w-[160px]"
           >
             <option value="all">جميع الحالات</option>
             {STATUS_ORDER.map(s => (
@@ -252,13 +379,13 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
         {/* Orders List */}
         {loading ? (
           <div className="text-center py-20">
-            <RefreshCw className="w-8 h-8 text-[#bc8a5f] animate-spin mx-auto mb-4" />
-            <p className="text-xs text-[#debfa0]/60">جاري تحميل الطلبات...</p>
+            <RefreshCw className="w-8 h-8 text-[#C5A059] animate-spin mx-auto mb-4" />
+            <p className="text-xs text-[#d4c49a]/60">جاري تحميل الطلبات...</p>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20 rounded-2xl border border-[#2d231b] bg-[#130f0c]">
-            <Package className="w-12 h-12 text-[#bc8a5f]/30 mx-auto mb-4" />
-            <p className="text-sm text-[#debfa0]/60">{orders.length === 0 ? 'لا توجد طلبات بعد' : 'لا توجد نتائج مطابقة'}</p>
+          <div className="text-center py-20 rounded-2xl border border-[#253d5a] bg-[#1A2E44]">
+            <Package className="w-12 h-12 text-[#C5A059]/30 mx-auto mb-4" />
+            <p className="text-sm text-[#d4c49a]/60">{orders.length === 0 ? 'لا توجد طلبات بعد' : 'لا توجد نتائج مطابقة'}</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -270,7 +397,7 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
               return (
                 <div
                   key={order.id}
-                  className="rounded-xl border border-[#2d231b] bg-[#130f0c] overflow-hidden transition-all hover:border-[#bc8a5f]/20"
+                  className="rounded-xl border border-[#253d5a] bg-[#1A2E44] overflow-hidden transition-all hover:border-[#C5A059]/20"
                 >
                   {/* Order Row */}
                   <div
@@ -280,12 +407,12 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                     {/* Order ID & Status */}
                     <div className="flex-1 min-w-0 text-right">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="font-mono text-sm text-[#bc8a5f] font-bold">{order.orderId}</span>
+                        <span className="font-mono text-sm text-[#C5A059] font-bold">{order.orderId}</span>
                         <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold ${statusConf.bg} ${statusConf.border} border ${statusConf.color}`}>
                           {statusConf.label}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#debfa0]/60 truncate flex items-center gap-1.5">
+                      <p className="text-[11px] text-[#d4c49a]/60 truncate flex items-center gap-1.5">
                         <span>{order.customerName} • {order.phone}</span>
                         <a
                           href={`https://wa.me/${waNum}`}
@@ -306,21 +433,21 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                     {/* Product & Qty */}
                     <div className="text-right sm:text-center shrink-0">
                       <p className="text-xs font-bold text-white truncate max-w-[200px]">{order.product}</p>
-                      <p className="text-[10px] text-[#debfa0]/50">{order.quantity} عبوة • {order.price}</p>
+                      <p className="text-[10px] text-[#d4c49a]/50">{order.quantity} عبوة • {order.price}</p>
                     </div>
 
                     {/* Date */}
                     <div className="text-right shrink-0">
-                      <p className="text-[10px] font-mono text-[#debfa0]/40">{formatDate(order.createdAt)}</p>
+                      <p className="text-[10px] font-mono text-[#d4c49a]/40">{formatDate(order.createdAt)}</p>
                     </div>
 
                     {/* Expand icon */}
-                    <Eye className={`w-4 h-4 text-[#bc8a5f]/40 shrink-0 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                    <Eye className={`w-4 h-4 text-[#C5A059]/40 shrink-0 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                   </div>
 
                   {/* Expanded Detail */}
                   {isExpanded && (
-                    <div className="border-t border-[#2d231b] p-4 md:p-5 bg-[#0f0c0a] animate-[fadeIn_0.2s_ease-out]">
+                    <div className="border-t border-[#253d5a] p-4 md:p-5 bg-[#152538] animate-[fadeIn_0.2s_ease-out]">
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-right mb-5">
                         {[
                           { label: 'المنتج', value: order.product },
@@ -332,14 +459,14 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                           { label: 'اسم العميل', value: order.customerName },
                           { label: 'ملاحظات', value: order.notes },
                         ].map((field, i) => (
-                          <div key={i} className="p-3 rounded-lg bg-[#0d0b09] border border-[#2d231b]">
-                            <span className="text-[9px] text-[#debfa0]/50 block mb-1">{field.label}</span>
+                          <div key={i} className="p-3 rounded-lg bg-[#0f1e30] border border-[#253d5a]">
+                            <span className="text-[9px] text-[#d4c49a]/50 block mb-1">{field.label}</span>
                             <span className="text-xs font-bold text-white">{field.value}</span>
                           </div>
                         ))}
                         {/* Phone with WhatsApp */}
-                        <div className="p-3 rounded-lg bg-[#0d0b09] border border-[#2d231b]">
-                          <span className="text-[9px] text-[#debfa0]/50 block mb-1">رقم الهاتف</span>
+                        <div className="p-3 rounded-lg bg-[#0f1e30] border border-[#253d5a]">
+                          <span className="text-[9px] text-[#d4c49a]/50 block mb-1">رقم الهاتف</span>
                           <div className="flex items-center gap-2">
                             <span className="text-xs font-bold text-white">{order.phone}</span>
                             <a
@@ -359,7 +486,7 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                       </div>
 
                       {/* Copy Tracking Link */}
-                      <div className="border-t border-[#2d231b] pt-4 mb-4">
+                      <div className="border-t border-[#253d5a] pt-4 mb-4">
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
@@ -383,7 +510,7 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-xs font-bold transition-all cursor-pointer ${
                             copiedId === order.id
                               ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                              : 'border-[#2d231b] bg-[#0d0b09] text-[#bc8a5f] hover:border-[#bc8a5f]/30'
+                              : 'border-[#253d5a] bg-[#0f1e30] text-[#C5A059] hover:border-[#C5A059]/30'
                           }`}
                         >
                           {copiedId === order.id ? (
@@ -395,8 +522,8 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                       </div>
 
                       {/* Status Update */}
-                      <div className="border-t border-[#2d231b] pt-4">
-                        <span className="text-[10px] text-[#debfa0]/50 block mb-3">تحديث حالة الطلب:</span>
+                      <div className="border-t border-[#253d5a] pt-4">
+                        <span className="text-[10px] text-[#d4c49a]/50 block mb-3">تحديث حالة الطلب:</span>
                         <div className="flex flex-wrap gap-2">
                           {STATUS_ORDER.map(s => {
                             const conf = STATUS_CONFIG[s];
@@ -412,7 +539,7 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                                 className={`px-3 py-1.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer disabled:cursor-default ${
                                   isActive
                                     ? `${conf.bg} ${conf.border} ${conf.color}`
-                                    : 'border-[#2d231b] text-[#debfa0]/40 hover:border-[#bc8a5f]/30 hover:text-[#debfa0]/70'
+                                    : 'border-[#253d5a] text-[#d4c49a]/40 hover:border-[#C5A059]/30 hover:text-[#d4c49a]/70'
                                 } ${updatingId === order.id ? 'opacity-50' : ''}`}
                               >
                                 {conf.label}
@@ -421,6 +548,50 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
                           })}
                         </div>
                       </div>
+
+                      {/* Archive Order */}
+                      <div className="border-t border-[#253d5a] pt-4 mt-4">
+                        {confirmArchiveId === order.id ? (
+                          <div className="flex items-center gap-3">
+                            <span className="text-xs text-amber-400 font-bold">هل تريد أرشفة هذا الطلب؟</span>
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleArchive(order.id);
+                              }}
+                              disabled={archivingId === order.id}
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-bold hover:bg-amber-500/30 transition-all cursor-pointer disabled:opacity-50"
+                            >
+                              {archivingId === order.id ? (
+                                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                              ) : (
+                                <Archive className="w-3.5 h-3.5" />
+                              )}
+                              <span>نعم، أرشف</span>
+                            </button>
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setConfirmArchiveId(null);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#253d5a] text-[#d4c49a]/60 text-xs font-bold hover:border-[#C5A059]/30 transition-all cursor-pointer"
+                            >
+                              <span>إلغاء</span>
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setConfirmArchiveId(order.id);
+                            }}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-amber-500/20 bg-amber-500/5 text-amber-400/70 text-xs font-bold hover:bg-amber-500/10 hover:border-amber-500/40 hover:text-amber-400 transition-all cursor-pointer"
+                          >
+                            <Archive className="w-3.5 h-3.5" />
+                            <span>أرشفة الطلب</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -428,8 +599,11 @@ export default function AdminDashboard({ onBack }: AdminDashboardProps) {
             })}
           </div>
         )}
+        </>
+        )}
 
       </div>
     </div>
   );
 }
+

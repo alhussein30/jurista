@@ -1,26 +1,35 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;500;600;700;800;900&family=Marcellus&family=Cairo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Kufam:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap');
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Qashib";
+  src: url("/fonts/Qashib.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: "Cairo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: "Amiri", Georgia, serif;
-  --font-display: "Cinzel", "Marcellus", serif;
+  --font-display: "Qashib", "Amiri", Georgia, serif;
+  --font-product: "Kufam", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  --color-gold-50: #fbf7f0;
-  --color-gold-100: #f5edd8;
-  --color-gold-200: #ebd9b4;
-  --color-gold-300: #debfa0;
-  --color-gold-400: #cfa87f;
-  --color-gold-500: #bc8a5f;
-  --color-gold-600: #a77148;
-  --color-gold-700: #8c5a37;
-  --color-gold-800: #704429;
-  --color-gold-900: #492a18;
-  --color-gold-950: #2c160c;
+  --color-gold-50: #faf6eb;
+  --color-gold-100: #F5F1E6;
+  --color-gold-200: #e8dfc8;
+  --color-gold-300: #d4c49a;
+  --color-gold-400: #C5A059;
+  --color-gold-500: #C5A059;
+  --color-gold-600: #a88a3a;
+  --color-gold-700: #8a6f2e;
+  --color-gold-800: #6b5522;
+  --color-gold-900: #4a3a16;
+  --color-gold-950: #2a200c;
 
-  --color-coffee-dark: #12100e;
-  --color-coffee-light: #fdfbf7;
+  --color-coffee-dark: #0f1e30;
+  --color-coffee-light: #FAFAFA;
 }
 
 /* Custom scroll behavior and styling */
@@ -46,7 +55,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-gold-800);
+  background: #253d5a;
   border-radius: 4px;
 }
 
@@ -66,8 +75,4 @@ body {
   will-change: transform;
 }
 
-/* Base style to prevent FOUC (Flash of Unstyled Content) */
-[data-gsap-load="hidden"] {
-  opacity: 0;
-}
 

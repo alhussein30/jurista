@@ -25,6 +25,7 @@ export interface OrderData {
   phone: string;
   notes: string;
   status: 'pending' | 'reviewing' | 'roasting' | 'quality_check' | 'shipping' | 'delivered';
+  archived?: boolean;
   createdAt: Timestamp;
 }
 
@@ -39,7 +40,17 @@ export async function submitOrder(order: Omit<OrderData, 'status' | 'createdAt'>
 export async function getAllOrders(): Promise<(OrderData & { id: string })[]> {
   const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
   const snapshot = await getDocs(q);
-  return snapshot.docs.map(d => ({ id: d.id, ...d.data() } as OrderData & { id: string }));
+  return snapshot.docs
+    .map(d => ({ id: d.id, ...d.data() } as OrderData & { id: string }))
+    .filter(o => !o.archived);
+}
+
+export async function getArchivedOrders(): Promise<(OrderData & { id: string })[]> {
+  const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
+  const snapshot = await getDocs(q);
+  return snapshot.docs
+    .map(d => ({ id: d.id, ...d.data() } as OrderData & { id: string }))
+    .filter(o => o.archived);
 }
 
 export async function updateOrderStatus(docId: string, status: OrderData['status']) {
@@ -52,6 +63,14 @@ export async function getOrderByOrderId(orderId: string): Promise<(OrderData & {
   if (snapshot.empty) return null;
   const d = snapshot.docs[0];
   return { id: d.id, ...d.data() } as OrderData & { id: string };
+}
+
+export async function archiveOrder(docId: string) {
+  return updateDoc(doc(db, 'orders', docId), { archived: true });
+}
+
+export async function restoreOrder(docId: string) {
+  return updateDoc(doc(db, 'orders', docId), { archived: false });
 }
 
 export async function searchOrders(term: string): Promise<(OrderData & { id: string })[]> {

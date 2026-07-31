@@ -4,8 +4,7 @@ export interface Product {
   english: string;
   description: string;
   price: string;
-  category: 'beans' | 'gear' | 'signature';
-  score?: string; // SCA score
+  score?: string;
   rating: number;
   bgGradient: string;
 }

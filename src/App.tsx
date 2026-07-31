@@ -149,8 +149,6 @@ export default function App() {
   const preloaderBarRef = useRef<HTMLDivElement>(null);
   const mainContentRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLDivElement>(null);
-  const heroImageContainerRef = useRef<HTMLDivElement>(null);
-  const heroImageRef = useRef<HTMLImageElement>(null);
 
   // 1. ORGANIC PRELOADER TIMER & REAL IMAGE PRELOADING
   useEffect(() => {
@@ -591,7 +589,7 @@ export default function App() {
 
   if (showAdmin) {
     return (
-      <div dir="rtl" className="min-h-screen bg-[#0d0b09] text-[#f4ebdf] selection:bg-[#bc8a5f] selection:text-[#0d0b09]">
+      <div dir="rtl" className="min-h-screen bg-[#0f1e30] text-[#F5F1E6] selection:bg-[#C5A059] selection:text-[#0f1e30]">
         <AdminDashboard onBack={() => { window.location.hash = ''; setShowAdmin(false); }} />
       </div>
     );
@@ -602,10 +600,10 @@ export default function App() {
       id="aroma-root-container"
       ref={mainContentRef}
       dir="rtl"
-      className="relative min-h-screen bg-[#0d0b09] text-[#f4ebdf] selection:bg-[#bc8a5f] selection:text-[#0d0b09]"
+      className="relative min-h-screen bg-[#0f1e30] text-[#F5F1E6] selection:bg-[#C5A059] selection:text-[#0f1e30]"
     >
       {/* Decorative Grid Mesh */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_left,#1d1814_1px,transparent_1px),linear-gradient(to_bottom,#1d1814_1px,transparent_1px)] bg-[size:5rem_5rem] pointer-events-none opacity-[0.35] z-0"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(to_left,#253d5a_1px,transparent_1px),linear-gradient(to_bottom,#253d5a_1px,transparent_1px)] bg-[size:5rem_5rem] pointer-events-none opacity-[0.35] z-0"></div>
 
       {/* ========================================================================= */}
       {/* 1. LUXURY PRELOADER                                                      */}
@@ -614,39 +612,39 @@ export default function App() {
         <div 
           id="aroma-preloader"
           ref={preloaderRef} 
-          className="fixed inset-0 z-50 bg-[#0d0b09] flex flex-col items-center justify-center px-6 overflow-hidden select-none"
+          className="fixed inset-0 z-50 bg-[#0f1e30] flex flex-col items-center justify-center px-6 overflow-hidden select-none"
         >
           {/* Subtle frame */}
-          <div className="absolute inset-8 border border-[#bc8a5f]/5 pointer-events-none rounded-lg"></div>
+          <div className="absolute inset-8 border border-[#C5A059]/5 pointer-events-none rounded-lg"></div>
           
           <div ref={preloaderLogoRef} className="text-center max-w-xl flex flex-col items-center relative z-10">
             {/* Elegant Luxury Emblem */}
-            <div className="w-20 h-20 rounded-full border border-[#bc8a5f]/20 flex items-center justify-center mb-8 relative bg-[#130f0c]">
-              <Coffee className="w-8 h-8 text-[#bc8a5f] animate-pulse" />
-              <div className="absolute inset-0 rounded-full border border-[#bc8a5f] scale-125 opacity-10 animate-ping"></div>
+            <div className="w-20 h-20 rounded-full border border-[#C5A059]/20 flex items-center justify-center mb-8 relative bg-[#1A2E44]">
+              <Coffee className="w-8 h-8 text-[#C5A059] animate-pulse" />
+              <div className="absolute inset-0 rounded-full border border-[#C5A059] scale-125 opacity-10 animate-ping"></div>
               {/* Geometric crosshairs */}
-              <div className="absolute top-1/2 -left-3 w-6 h-px bg-[#bc8a5f]/30"></div>
-              <div className="absolute top-1/2 -right-3 w-6 h-px bg-[#bc8a5f]/30"></div>
+              <div className="absolute top-1/2 -left-3 w-6 h-px bg-[#C5A059]/30"></div>
+              <div className="absolute top-1/2 -right-3 w-6 h-px bg-[#C5A059]/30"></div>
             </div>
 
-            <h1 className="font-display text-5xl md:text-7xl font-light tracking-[0.22em] text-[#f4ebdf] mb-4 leading-none select-none">
+            <h1 className="font-display text-5xl md:text-7xl font-light tracking-[0.22em] text-[#F5F1E6] mb-4 leading-none select-none">
               JURISTA
             </h1>
             
-            <p className="font-sans text-xs tracking-[0.25em] text-[#bc8a5f] uppercase mb-10 font-bold">
+            <p className="font-sans text-xs tracking-[0.25em] text-[#C5A059] uppercase mb-10 font-bold">
               مَحامِص جُورِيسْتَا العُضْوِيَّة • سلالات منفردة نادرة
             </p>
             
             {/* Meter */}
-            <div className="w-64 h-[3px] bg-[#16120f] border border-[#2d231b] rounded-full overflow-hidden mb-4 relative">
+            <div className="w-64 h-[3px] bg-[#16120f] border border-[#253d5a] rounded-full overflow-hidden mb-4 relative">
               <div 
                 ref={preloaderBarRef}
-                className="h-full bg-gradient-to-l from-[#ebd9b4] to-[#bc8a5f] transition-all duration-100 ease-out"
+                className="h-full bg-gradient-to-l from-[#ebd9b4] to-[#C5A059] transition-all duration-100 ease-out"
                 style={{ width: `${loadingProgress}%` }}
               ></div>
             </div>
             
-            <div className="font-mono text-[9px] text-[#bc8a5f]/80 tracking-widest uppercase flex items-center gap-2">
+            <div className="font-mono text-[9px] text-[#C5A059]/80 tracking-widest uppercase flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               <span>{loadingText} — {loadingProgress}%</span>
             </div>
@@ -663,7 +661,7 @@ export default function App() {
       {/* ========================================================================= */}
       <div id="aroma-main-content" className="relative z-10 overflow-visible">
         
-        <header id="aroma-header" className="fade-in-element relative z-40 bg-[#0d0b09]/70 backdrop-blur-xl border-b border-[#bc8a5f]/20 shadow-[0_10px_30px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-300 overflow-visible">
+        <header id="aroma-header" className="fade-in-element relative z-40 bg-[#0f1e30]/70 backdrop-blur-xl border-b border-[#C5A059]/20 shadow-[0_10px_30px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-300 overflow-visible">
           <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
             
             {/* Brand Logo */}
@@ -677,17 +675,17 @@ export default function App() {
               }}
               className="flex items-center gap-3.5 group cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-full border border-[#bc8a5f]/20 flex items-center justify-center group-hover:border-[#bc8a5f]/60 transition-all duration-300 bg-[#130f0c] relative">
-                <Coffee className="w-5 h-5 text-[#bc8a5f]" />
+              <div className="w-10 h-10 rounded-full border border-[#C5A059]/20 flex items-center justify-center group-hover:border-[#C5A059]/60 transition-all duration-300 bg-[#1A2E44] relative">
+                <Coffee className="w-5 h-5 text-[#C5A059]" />
               </div>
               <div className="flex flex-col text-right">
                 <span className="font-display text-base font-black tracking-[0.08em] text-[#fdfbf7] leading-none mb-1">JURISTA</span>
-                <span className="font-sans text-[8px] tracking-[0.18em] text-[#bc8a5f] uppercase font-bold">قهوة السلالات الفاخرة</span>
+                <span className="font-sans text-[8px] tracking-[0.18em] text-[#C5A059] uppercase font-bold">قهوة السلالات الفاخرة</span>
               </div>
             </div>
 
             {/* Nav links — desktop */}
-            <nav className="hidden md:flex items-center gap-8 text-xs font-sans tracking-widest text-[#debfa0]/80">
+            <nav className="hidden md:flex items-center gap-8 text-xs font-sans tracking-widest text-[#d4c49a]/80">
               {[
                 { id: 'hero', label: 'الرئيسية' },
                 { id: 'journey', label: 'رحلة الحواس والبيانات' },
@@ -707,10 +705,10 @@ export default function App() {
                       }, 100);
                     }
                   }}
-                  className="hover:text-[#bc8a5f] transition-all duration-200 font-semibold relative py-1 group"
+                  className="hover:text-[#C5A059] transition-all duration-200 font-semibold relative py-1 group"
                 >
                   {link.label}
-                  <span className="absolute bottom-0 right-0 w-0 h-px bg-[#bc8a5f] group-hover:w-full transition-all duration-300"></span>
+                  <span className="absolute bottom-0 right-0 w-0 h-px bg-[#C5A059] group-hover:w-full transition-all duration-300"></span>
                 </a>
               ))}
             </nav>
@@ -725,20 +723,20 @@ export default function App() {
                     onChange={e => setTrackingQuery(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && handleTrackOrder()}
                     placeholder="رقم الطلب أو رقم الهاتف..."
-                    className="w-56 px-3 py-1.5 bg-[#130f0c] border border-[#2d231b] rounded-lg text-sm text-[#f4ebdf] font-sans placeholder-[#704429] focus:outline-none focus:border-[#bc8a5f]/60 text-right"
+                    className="w-56 px-3 py-1.5 bg-[#1A2E44] border border-[#253d5a] rounded-lg text-sm text-[#F5F1E6] font-sans placeholder-[#704429] focus:outline-none focus:border-[#C5A059]/60 text-right"
                     dir="rtl"
                     autoFocus
                   />
                   <button
                     onClick={handleTrackOrder}
                     disabled={trackingLoading}
-                    className="p-1.5 rounded-lg border border-[#2d231b] bg-[#130f0c] text-[#bc8a5f] hover:border-[#bc8a5f]/40 transition-all cursor-pointer disabled:opacity-50"
+                    className="p-1.5 rounded-lg border border-[#253d5a] bg-[#1A2E44] text-[#C5A059] hover:border-[#C5A059]/40 transition-all cursor-pointer disabled:opacity-50"
                   >
                     {trackingLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                   </button>
                   <button
                     onClick={() => { setTrackingOpen(false); setTrackingQuery(''); }}
-                    className="p-1.5 rounded-lg border border-[#2d231b] bg-[#130f0c] text-[#704429] hover:text-[#bc8a5f] hover:border-[#bc8a5f]/40 transition-all cursor-pointer"
+                    className="p-1.5 rounded-lg border border-[#253d5a] bg-[#1A2E44] text-[#704429] hover:text-[#C5A059] hover:border-[#C5A059]/40 transition-all cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -746,7 +744,7 @@ export default function App() {
               ) : (
                 <button
                   onClick={() => setTrackingOpen(true)}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#2d231b] bg-[#130f0c] text-[#bc8a5f] hover:border-[#bc8a5f]/40 transition-all cursor-pointer text-xs font-sans tracking-wide"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#253d5a] bg-[#1A2E44] text-[#C5A059] hover:border-[#C5A059]/40 transition-all cursor-pointer text-xs font-sans tracking-wide"
                 >
                   <Search className="w-3.5 h-3.5" />
                   <span>تتبع طلبك</span>
@@ -758,13 +756,13 @@ export default function App() {
             <div className="flex md:hidden items-center gap-2">
               <button
                 onClick={() => { setTrackingOpen(prev => !prev); setMobileMenuOpen(false); }}
-                className="p-2 rounded-lg border border-[#3f3126] hover:border-[#bc8a5f]/40 bg-[#130f0c] text-[#bc8a5f] transition-all cursor-pointer"
+                className="p-2 rounded-lg border border-[#3f3126] hover:border-[#C5A059]/40 bg-[#1A2E44] text-[#C5A059] transition-all cursor-pointer"
               >
                 <Truck className="w-5 h-5" />
               </button>
               <button
                 onClick={() => { setMobileMenuOpen(prev => !prev); setTrackingOpen(false); }}
-                className="p-2 rounded-lg border border-[#3f3126] hover:border-[#bc8a5f]/40 bg-[#130f0c] text-[#bc8a5f] transition-all cursor-pointer"
+                className="p-2 rounded-lg border border-[#3f3126] hover:border-[#C5A059]/40 bg-[#1A2E44] text-[#C5A059] transition-all cursor-pointer"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -774,7 +772,7 @@ export default function App() {
 
           {/* Mobile tracking panel */}
           {trackingOpen && (
-            <div className="md:hidden border-t border-[#bc8a5f]/10 bg-[#0d0b09]/95 backdrop-blur-xl px-6 py-4 animate-[fadeIn_0.2s_ease-out]" dir="rtl">
+            <div className="md:hidden border-t border-[#C5A059]/10 bg-[#0f1e30]/95 backdrop-blur-xl px-6 py-4 animate-[fadeIn_0.2s_ease-out]" dir="rtl">
               <div className="flex items-center gap-2">
                 <input
                   type="text"
@@ -782,13 +780,13 @@ export default function App() {
                   onChange={e => setTrackingQuery(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && handleTrackOrder()}
                   placeholder="رقم الطلب أو رقم الهاتف..."
-                  className="flex-1 px-3 py-2 bg-[#130f0c] border border-[#2d231b] rounded-lg text-sm text-[#f4ebdf] font-sans placeholder-[#704429] focus:outline-none focus:border-[#bc8a5f]/60 text-right"
+                  className="flex-1 px-3 py-2 bg-[#1A2E44] border border-[#253d5a] rounded-lg text-sm text-[#F5F1E6] font-sans placeholder-[#704429] focus:outline-none focus:border-[#C5A059]/60 text-right"
                   autoFocus
                 />
                 <button
                   onClick={handleTrackOrder}
                   disabled={trackingLoading}
-                  className="px-4 py-2 rounded-lg bg-[#bc8a5f] text-[#0d0b09] font-sans font-bold text-sm hover:bg-[#d4a574] transition-all cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-lg bg-[#C5A059] text-[#0f1e30] font-sans font-bold text-sm hover:bg-[#d4a574] transition-all cursor-pointer disabled:opacity-50"
                 >
                   {trackingLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'تتبع'}
                 </button>
@@ -798,7 +796,7 @@ export default function App() {
 
           {/* Mobile drawer */}
           {mobileMenuOpen && (
-            <nav className="md:hidden border-t border-[#bc8a5f]/10 bg-[#0d0b09]/95 backdrop-blur-xl px-6 py-4 flex flex-col gap-4 text-right animate-[fadeIn_0.2s_ease-out]">
+            <nav className="md:hidden border-t border-[#C5A059]/10 bg-[#0f1e30]/95 backdrop-blur-xl px-6 py-4 flex flex-col gap-4 text-right animate-[fadeIn_0.2s_ease-out]">
               {[
                 { id: 'hero', label: 'الرئيسية' },
                 { id: 'journey', label: 'رحلة الحواس والبيانات' },
@@ -819,7 +817,7 @@ export default function App() {
                       }, 100);
                     }
                   }}
-                  className="text-sm font-sans font-semibold text-[#debfa0]/80 hover:text-[#bc8a5f] transition-colors py-2 border-b border-[#1d1814] last:border-0"
+                  className="text-sm font-sans font-semibold text-[#d4c49a]/80 hover:text-[#C5A059] transition-colors py-2 border-b border-[#253d5a] last:border-0"
                 >
                   {link.label}
                 </a>
@@ -838,7 +836,7 @@ export default function App() {
               {/* Back button */}
               <button
                 onClick={() => { setTrackingPage(null); setTrackingSelectedOrder(null); }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#2d231b] hover:border-[#bc8a5f]/40 hover:text-[#bc8a5f] bg-[#140f0c] text-white/70 transition-all duration-300 text-xs font-bold cursor-pointer group mb-8"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#253d5a] hover:border-[#C5A059]/40 hover:text-[#C5A059] bg-[#1A2E44] text-white/70 transition-all duration-300 text-xs font-bold cursor-pointer group mb-8"
               >
                 <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                 <span>العودة للرئيسية</span>
@@ -847,14 +845,14 @@ export default function App() {
               {!trackingSelectedOrder ? (
                 <>
                   {/* Search header */}
-                  <div className="rounded-2xl border border-[#bc8a5f]/20 bg-[#130f0c] p-6 md:p-8 shadow-2xl mb-6">
+                  <div className="rounded-2xl border border-[#C5A059]/20 bg-[#1A2E44] p-6 md:p-8 shadow-2xl mb-6">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-full bg-[#bc8a5f]/10 border border-[#bc8a5f]/30 flex items-center justify-center text-[#bc8a5f]">
+                      <div className="w-12 h-12 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 flex items-center justify-center text-[#C5A059]">
                         <Search className="w-6 h-6" />
                       </div>
                       <div className="text-right">
                         <h2 className="font-display text-xl md:text-2xl font-black text-white">نتائج البحث</h2>
-                        <p className="text-[10px] text-[#debfa0]/60 font-sans mt-0.5">البحث عن: <span className="text-[#bc8a5f]">{trackingPage.query}</span></p>
+                        <p className="text-[10px] text-[#d4c49a]/60 font-sans mt-0.5">البحث عن: <span className="text-[#C5A059]">{trackingPage.query}</span></p>
                       </div>
                     </div>
 
@@ -873,7 +871,7 @@ export default function App() {
                           }
                         }}
                         placeholder="رقم الطلب أو رقم الهاتف..."
-                        className="flex-1 px-4 py-2.5 bg-[#0d0b09] border border-[#2d231b] rounded-xl text-sm text-[#f4ebdf] font-sans placeholder-[#704429] focus:outline-none focus:border-[#bc8a5f]/60 text-right"
+                        className="flex-1 px-4 py-2.5 bg-[#0f1e30] border border-[#253d5a] rounded-xl text-sm text-[#F5F1E6] font-sans placeholder-[#704429] focus:outline-none focus:border-[#C5A059]/60 text-right"
                       />
                       <button
                         onClick={e => {
@@ -885,7 +883,7 @@ export default function App() {
                           }
                         }}
                         disabled={trackingLoading}
-                        className="px-4 py-2.5 rounded-xl bg-[#bc8a5f] text-[#0d0b09] font-sans font-bold text-sm hover:bg-[#d4a574] transition-all cursor-pointer disabled:opacity-50"
+                        className="px-4 py-2.5 rounded-xl bg-[#C5A059] text-[#0f1e30] font-sans font-bold text-sm hover:bg-[#d4a574] transition-all cursor-pointer disabled:opacity-50"
                       >
                         {trackingLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'بحث'}
                       </button>
@@ -894,9 +892,9 @@ export default function App() {
 
                   {/* Results */}
                   {trackingPage.results.length === 0 ? (
-                    <div className="rounded-2xl border border-[#2d231b] bg-[#0f0c0a] p-10 text-center">
+                    <div className="rounded-2xl border border-[#253d5a] bg-[#152538] p-10 text-center">
                       <CircleDot className="w-12 h-12 text-red-400/40 mx-auto mb-4" />
-                      <p className="text-lg text-[#debfa0] font-sans font-bold mb-2">لم يتم العثور على طلبات</p>
+                      <p className="text-lg text-[#d4c49a] font-sans font-bold mb-2">لم يتم العثور على طلبات</p>
                       <p className="text-sm text-[#704429] font-sans">يرجى التحقق من البيانات المدخلة والمحاولة مرة أخرى</p>
                     </div>
                   ) : (
@@ -908,14 +906,14 @@ export default function App() {
                           <button
                             key={order.id}
                             onClick={() => { setTrackingSelectedOrder(order); setLiveTrackingStatus(order.status); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                            className="w-full text-right rounded-2xl border border-[#2d231b] bg-[#130f0c] hover:border-[#bc8a5f]/30 p-5 transition-all duration-300 cursor-pointer group"
+                            className="w-full text-right rounded-2xl border border-[#253d5a] bg-[#1A2E44] hover:border-[#C5A059]/30 p-5 transition-all duration-300 cursor-pointer group"
                           >
                             <div className="flex items-center justify-between mb-3">
-                              <span className="text-xs px-2.5 py-1 rounded-full bg-[#bc8a5f]/10 text-[#bc8a5f] font-sans">{statusLabels[order.status]}</span>
-                              <span className="text-sm text-[#bc8a5f] font-mono font-bold">{order.orderId}</span>
+                              <span className="text-xs px-2.5 py-1 rounded-full bg-[#C5A059]/10 text-[#C5A059] font-sans">{statusLabels[order.status]}</span>
+                              <span className="text-sm text-[#C5A059] font-mono font-bold">{order.orderId}</span>
                             </div>
                             <div className="text-sm text-white font-sans font-bold mb-1">{order.product}</div>
-                            <div className="flex items-center gap-4 text-[11px] text-[#debfa0]/60 font-sans mb-3">
+                            <div className="flex items-center gap-4 text-[11px] text-[#d4c49a]/60 font-sans mb-3">
                               <span>{order.customerName}</span>
                               <span>•</span>
                               <span className="font-mono">{order.phone}</span>
@@ -925,12 +923,12 @@ export default function App() {
                             <div className="flex items-center gap-1">
                               {statusOrder.map((s, i) => (
                                 <div key={s} className="flex items-center flex-1">
-                                  <div className={`w-full h-1.5 rounded-full transition-all ${i <= currentIdx ? (order.status === 'delivered' ? 'bg-emerald-500' : 'bg-[#bc8a5f]') : 'bg-[#2d231b]'}`} />
+                                  <div className={`w-full h-1.5 rounded-full transition-all ${i <= currentIdx ? (order.status === 'delivered' ? 'bg-emerald-500' : 'bg-[#C5A059]') : 'bg-[#253d5a]'}`} />
                                   {i < statusOrder.length - 1 && <div className="w-0.5" />}
                                 </div>
                               ))}
                             </div>
-                            <div className="mt-3 text-[10px] text-[#bc8a5f]/60 font-sans group-hover:text-[#bc8a5f] transition-colors">
+                            <div className="mt-3 text-[10px] text-[#C5A059]/60 font-sans group-hover:text-[#C5A059] transition-colors">
                               اضغط لعرض تفاصيل التتبع ←
                             </div>
                           </button>
@@ -944,36 +942,36 @@ export default function App() {
                   {/* Back to results */}
                   <button
                     onClick={() => { setTrackingSelectedOrder(null); }}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#2d231b] hover:border-[#bc8a5f]/40 hover:text-[#bc8a5f] bg-[#140f0c] text-white/70 transition-all duration-300 text-xs font-bold cursor-pointer group mb-8"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#253d5a] hover:border-[#C5A059]/40 hover:text-[#C5A059] bg-[#1A2E44] text-white/70 transition-all duration-300 text-xs font-bold cursor-pointer group mb-8"
                   >
                     <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                     <span>العودة لنتائج البحث</span>
                   </button>
 
                   {/* Order detail header */}
-                  <div className="rounded-2xl border border-[#bc8a5f]/20 bg-[#130f0c] p-6 md:p-8 shadow-2xl mb-6">
+                  <div className="rounded-2xl border border-[#C5A059]/20 bg-[#1A2E44] p-6 md:p-8 shadow-2xl mb-6">
                     <div className="flex items-center justify-between gap-4 flex-wrap">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-full bg-[#bc8a5f]/10 border border-[#bc8a5f]/30 flex items-center justify-center text-[#bc8a5f]">
+                        <div className="w-12 h-12 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 flex items-center justify-center text-[#C5A059]">
                           <Truck className="w-6 h-6" />
                         </div>
                         <div className="text-right">
                           <h2 className="font-display text-xl md:text-2xl font-black text-white">تتبع حالة الطلب</h2>
-                          <p className="text-[10px] text-[#debfa0]/60 font-sans mt-0.5">متابعة مراحل تجهيز وتوصيل طلبك الفاخر</p>
+                          <p className="text-[10px] text-[#d4c49a]/60 font-sans mt-0.5">متابعة مراحل تجهيز وتوصيل طلبك الفاخر</p>
                         </div>
                       </div>
                       <div className="flex flex-col items-end gap-1">
-                        <span className="font-mono text-sm text-[#bc8a5f] font-bold">{trackingSelectedOrder.orderId}</span>
-                        <span className="text-[9px] text-[#debfa0]/50 font-sans">الرقم المرجعي</span>
+                        <span className="font-mono text-sm text-[#C5A059] font-bold">{trackingSelectedOrder.orderId}</span>
+                        <span className="text-[9px] text-[#d4c49a]/50 font-sans">الرقم المرجعي</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Order summary */}
-                  <div className="rounded-2xl border border-[#2d231b] bg-[#0f0c0a] p-5 mb-6">
+                  <div className="rounded-2xl border border-[#253d5a] bg-[#152538] p-5 mb-6">
                     <div className="text-right">
                       <h4 className="font-sans font-bold text-sm text-white mb-1">{trackingSelectedOrder.product}</h4>
-                      <div className="flex items-center gap-3 text-[10px] text-[#debfa0]/60 font-sans">
+                      <div className="flex items-center gap-3 text-[10px] text-[#d4c49a]/60 font-sans">
                         <span>{trackingSelectedOrder.quantity} عبوة</span>
                         <span>•</span>
                         <span>{trackingSelectedOrder.grind}</span>
@@ -985,14 +983,14 @@ export default function App() {
                   </div>
 
                   {/* Tracking timeline */}
-                  <div className="rounded-2xl border border-[#bc8a5f]/20 bg-[#130f0c] p-6 md:p-8 shadow-2xl mb-6">
+                  <div className="rounded-2xl border border-[#C5A059]/20 bg-[#1A2E44] p-6 md:p-8 shadow-2xl mb-6">
                     <div className="flex items-center gap-2 mb-8">
-                      <Clock className="w-4 h-4 text-[#bc8a5f]" />
+                      <Clock className="w-4 h-4 text-[#C5A059]" />
                       <h3 className="font-sans text-sm font-bold text-white">مراحل تجهيز الطلب</h3>
                     </div>
 
                     <div className="relative pr-6">
-                      <div className="absolute right-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-[#bc8a5f] via-[#bc8a5f]/40 to-[#2d231b]"></div>
+                      <div className="absolute right-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-[#C5A059] via-[#C5A059]/40 to-[#253d5a]"></div>
 
                       {(() => {
                         const currentStatus = liveTrackingStatus ?? trackingSelectedOrder.status;
@@ -1015,23 +1013,23 @@ export default function App() {
                                     <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
                                   </div>
                                 ) : stepStatus === 'active' ? (
-                                  <div className="w-[22px] h-[22px] rounded-full bg-[#bc8a5f]/20 border border-[#bc8a5f] flex items-center justify-center animate-pulse">
-                                    <CircleDot className="w-3.5 h-3.5 text-[#bc8a5f]" />
+                                  <div className="w-[22px] h-[22px] rounded-full bg-[#C5A059]/20 border border-[#C5A059] flex items-center justify-center animate-pulse">
+                                    <CircleDot className="w-3.5 h-3.5 text-[#C5A059]" />
                                   </div>
                                 ) : (
-                                  <div className="w-[22px] h-[22px] rounded-full bg-[#1d1814] border border-[#2d231b] flex items-center justify-center">
+                                  <div className="w-[22px] h-[22px] rounded-full bg-[#253d5a] border border-[#253d5a] flex items-center justify-center">
                                     <div className="w-2 h-2 rounded-full bg-[#3f3126]"></div>
                                   </div>
                                 )}
                               </div>
                               <div className={`flex-1 text-right ${stepStatus === 'pending' ? 'opacity-50' : ''}`}>
                                 <div className="flex items-center justify-between gap-2 mb-1">
-                                  <h4 className={`font-sans text-xs font-bold ${stepStatus === 'done' ? 'text-emerald-400' : stepStatus === 'active' ? 'text-[#bc8a5f]' : 'text-white/60'}`}>
+                                  <h4 className={`font-sans text-xs font-bold ${stepStatus === 'done' ? 'text-emerald-400' : stepStatus === 'active' ? 'text-[#C5A059]' : 'text-white/60'}`}>
                                     {step.title}
                                   </h4>
-                                  <span className="text-[9px] font-mono text-[#debfa0]/40 shrink-0">{step.time}</span>
+                                  <span className="text-[9px] font-mono text-[#d4c49a]/40 shrink-0">{step.time}</span>
                                 </div>
-                                <p className="font-sans text-[11px] text-[#debfa0]/60 leading-relaxed">{step.desc}</p>
+                                <p className="font-sans text-[11px] text-[#d4c49a]/60 leading-relaxed">{step.desc}</p>
                               </div>
                             </div>
                           );
@@ -1041,18 +1039,18 @@ export default function App() {
                   </div>
 
                   {/* Contact info */}
-                  <div className="rounded-2xl border border-[#2d231b] bg-[#0f0c0a] p-5 mb-6">
+                  <div className="rounded-2xl border border-[#253d5a] bg-[#152538] p-5 mb-6">
                     <div className="flex items-center gap-2 mb-4">
-                      <Compass className="w-4 h-4 text-[#bc8a5f]" />
+                      <Compass className="w-4 h-4 text-[#C5A059]" />
                       <h3 className="font-sans text-sm font-bold text-white">معلومات التواصل والتوصيل</h3>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-right">
-                      <div className="p-3 rounded-xl bg-[#0d0b09] border border-[#2d231b]">
-                        <span className="text-[9px] text-[#debfa0]/50 block mb-1 font-sans">الاسم الكريم</span>
+                      <div className="p-3 rounded-xl bg-[#0f1e30] border border-[#253d5a]">
+                        <span className="text-[9px] text-[#d4c49a]/50 block mb-1 font-sans">الاسم الكريم</span>
                         <span className="text-xs font-bold text-white">{trackingSelectedOrder.customerName}</span>
                       </div>
-                      <div className="p-3 rounded-xl bg-[#0d0b09] border border-[#2d231b]">
-                        <span className="text-[9px] text-[#debfa0]/50 block mb-1 font-sans">الهاتف المسجل</span>
+                      <div className="p-3 rounded-xl bg-[#0f1e30] border border-[#253d5a]">
+                        <span className="text-[9px] text-[#d4c49a]/50 block mb-1 font-sans">الهاتف المسجل</span>
                         <span className="text-xs font-bold text-white font-mono">{trackingSelectedOrder.phone}</span>
                       </div>
                     </div>
@@ -1063,7 +1061,7 @@ export default function App() {
                     const currentStatus = liveTrackingStatus ?? trackingSelectedOrder.status;
                     return (
                       <div className={`p-4 rounded-xl flex items-center justify-center gap-2.5 text-xs font-sans mb-6 ${
-                        currentStatus === 'delivered' ? 'bg-emerald-500/5 border border-emerald-500/20 text-emerald-400' : 'bg-[#bc8a5f]/5 border border-[#bc8a5f]/20 text-[#bc8a5f]'
+                        currentStatus === 'delivered' ? 'bg-emerald-500/5 border border-emerald-500/20 text-emerald-400' : 'bg-[#C5A059]/5 border border-[#C5A059]/20 text-[#C5A059]'
                       }`}>
                         <Sparkles className="w-5 h-5 shrink-0" />
                         <span>حالة الطلب: <strong className="text-white">{statusLabels[currentStatus]}</strong> — سيتم إخطاركم بكل تحديث عبر الهاتف المسجل.</span>
@@ -1075,7 +1073,7 @@ export default function App() {
                   <div className="flex justify-center">
                     <button
                       onClick={() => { setTrackingPage(null); setTrackingSelectedOrder(null); }}
-                      className="px-10 py-3.5 rounded-xl bg-[#bc8a5f] hover:bg-[#a77148] text-neutral-950 font-sans font-bold text-xs transition-all duration-300 shadow-lg"
+                      className="px-10 py-3.5 rounded-xl bg-[#C5A059] hover:bg-[#a88a3a] text-[#1A2E44] font-sans font-bold text-xs transition-all duration-300 shadow-lg"
                     >
                       العودة لقائمة المنتجات الفاخرة
                     </button>
@@ -1092,7 +1090,7 @@ export default function App() {
             <section 
               id="hero"
               ref={heroSectionRef} 
-              className="relative bg-[#0d0b09] overflow-hidden w-full h-screen"
+              className="relative bg-[#0f1e30] overflow-hidden w-full h-screen"
             >
           {/* Full stacked container with absolute slides */}
           <div className="w-full h-full relative select-none">
@@ -1108,14 +1106,14 @@ export default function App() {
                   className="hero-slide-0-bg-img w-full h-full object-cover will-change-transform opacity-[0.42] scale-110"
                 />
                 <div className="absolute inset-0 bg-black/35"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-[#0d0b09]/90 via-transparent to-[#0d0b09]"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0f1e30]/90 via-transparent to-[#0f1e30]"></div>
               </div>
 
               {/* Circular rotating text */}
               <div className="hero-slide-0-circle absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] pointer-events-none opacity-[0.03] select-none z-0">
                 <svg viewBox="0 0 100 100" className="w-full h-full animate-[spin_45s_linear_infinite] origin-center">
                   <path id="heroCirclePath" d="M 50, 50 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" fill="none" />
-                  <text className="text-[3.5px] font-sans font-bold fill-[#bc8a5f] uppercase tracking-[0.2em]">
+                  <text className="text-[3.5px] font-sans font-bold fill-[#C5A059] uppercase tracking-[0.2em]">
                     <textPath href="#heroCirclePath" startOffset="0%">
                       • JURISTA COFFEE ROASTERS • EXQUISITE HERITAGE • ORGANIC SELECTION • SINGLE ORIGIN VOLCANIC CLAY •
                     </textPath>
@@ -1125,8 +1123,8 @@ export default function App() {
 
               {/* Glowing decorative highlights */}
               <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-                <div className="absolute top-1/4 left-1/4 w-[350px] h-[350px] bg-[#bc8a5f]/5 rounded-full blur-[110px]"></div>
-                <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] bg-[#debfa0]/3 rounded-full blur-[130px]"></div>
+                <div className="absolute top-1/4 left-1/4 w-[350px] h-[350px] bg-[#C5A059]/5 rounded-full blur-[110px]"></div>
+                <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] bg-[#d4c49a]/3 rounded-full blur-[130px]"></div>
               </div>
 
               {/* Content Area */}
@@ -1135,7 +1133,7 @@ export default function App() {
                 {/* Micro-Badge */}
                 <div className="text-mask mb-4 sm:mb-6">
                   <div 
-                    className="text-mask-line font-sans text-[9px] md:text-xs tracking-[0.25em] text-[#bc8a5f] uppercase font-bold flex items-center gap-2"
+                    className="text-mask-line font-sans text-[9px] md:text-xs tracking-[0.25em] text-[#C5A059] uppercase font-bold flex items-center gap-2"
                   >
                     <span>[</span>
                     <span>سلالات البن البركاني النادر محمصة ببطء فائق</span>
@@ -1145,7 +1143,7 @@ export default function App() {
 
                 {/* Arabic Typography with golden gradients */}
                 <div className="max-w-5xl mb-4 sm:mb-6 md:mb-8">
-                  <h1 className="font-sans text-3xl sm:text-5xl md:text-7xl lg:text-8.5xl font-black tracking-tight leading-[1.12] text-[#f4ebdf]">
+                  <h1 className="font-display text-3xl sm:text-5xl md:text-7xl lg:text-8.5xl font-black tracking-tight leading-[1.12] text-[#F5F1E6]">
                     <span className="text-mask block py-0.5 sm:py-1">
                       <span 
                         className="text-mask-line inline-block"
@@ -1155,7 +1153,7 @@ export default function App() {
                     </span>
                     <span className="text-mask block py-0.5 sm:py-1.5">
                       <span 
-                        className="text-mask-line inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#ebd9b4] via-[#bc8a5f] to-[#ebd9b4] font-display animate-pulse"
+                        className="text-mask-line inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#ebd9b4] via-[#C5A059] to-[#ebd9b4] font-display animate-pulse"
                       >
                         لِقَهْوَةِ جُورِيسْتَا العَرِيقَةِ
                       </span>
@@ -1172,19 +1170,19 @@ export default function App() {
 
                 {/* Elegant Luxury Slogan Badge */}
                 <div className="fade-in-element mb-6 sm:mb-10 md:mb-14 select-none pointer-events-none">
-                  <div className="inline-flex items-center gap-2.5 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-full border border-[#bc8a5f]/25 bg-[#140f0c]/85 shadow-[0_4px_25px_rgba(0,0,0,0.6)] backdrop-blur-md">
-                    <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#bc8a5f] animate-pulse" />
+                  <div className="inline-flex items-center gap-2.5 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-full border border-[#C5A059]/25 bg-[#1A2E44]/85 shadow-[0_4px_25px_rgba(0,0,0,0.6)] backdrop-blur-md">
+                    <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A059] animate-pulse" />
                     <span className="font-sans text-[10px] sm:text-xs md:text-sm text-[#fdfbf7] font-medium tracking-wide">
                       "لِكُلِّ ذِكْرَى حِكَايَةٌ، وَلِكُلِّ حِكَايَةٍ مَذَاقٌ"
                     </span>
-                    <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#bc8a5f] animate-pulse" />
+                    <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A059] animate-pulse" />
                   </div>
                 </div>
 
                 {/* Description Subtitle */}
                 <div className="text-mask max-w-3xl mb-6 sm:mb-10 md:mb-14 px-4">
                   <p 
-                    className="text-mask-line font-sans text-xs sm:text-sm md:text-base text-[#debfa0]/80 leading-relaxed font-light"
+                    className="text-mask-line font-sans text-xs sm:text-sm md:text-base text-[#d4c49a]/80 leading-relaxed font-light"
                   >
                     اكتشف المذاق الأصيل لقهوة جوريستا الفاخرة من سلالات البن المختص البركاني النادر (كامل أو مطحون) المحصود يدوياً من أعالي جبال إثيوبيا واليمن. نأخذك في رحلة حسية فائقة حيث يلتقي عمق التحميص الدقيق بجمال التراث العطري الأصيل.
                   </p>
@@ -1198,7 +1196,7 @@ export default function App() {
                       const el = document.getElementById('curated-collection');
                       el?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="group w-full sm:w-auto flex items-center justify-center gap-2.5 bg-[#bc8a5f] hover:bg-[#a77148] active:scale-95 text-neutral-950 font-sans font-bold tracking-wider text-xs px-8 sm:px-9 py-3 sm:py-4 rounded-xl cursor-pointer transition-all duration-300 shadow-xl shadow-black/50 hover:shadow-[0_0_25px_rgba(188,138,95,0.8)]"
+                    className="group w-full sm:w-auto flex items-center justify-center gap-2.5 bg-[#C5A059] hover:bg-[#F5F1E6] active:scale-95 text-[#1A2E44] font-sans font-bold tracking-wider text-xs px-8 sm:px-9 py-3 sm:py-4 rounded-[4px] cursor-pointer transition-all duration-300 shadow-xl shadow-black/50 hover:shadow-[0_0_25px_rgba(188,138,95,0.8)] border border-[#C5A059] hover:border-[#C5A059]/60"
                   >
                     <span>استكشف صالة المقتنيات الحصرية</span>
                     <span className="relative flex items-center justify-center w-4 h-4">
@@ -1215,26 +1213,26 @@ export default function App() {
                       const el = document.getElementById('journey');
                       el?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#3f3126] bg-[#140f0c]/80 hover:bg-[#1d1814] active:scale-95 text-[#f4ebdf] text-xs font-sans font-bold tracking-wider px-7 py-3.5 sm:py-4 rounded-xl cursor-pointer transition-all duration-300"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#3f3126] bg-[#1A2E44]/80 hover:bg-[#253d5a] active:scale-95 text-[#F5F1E6] text-xs font-sans font-bold tracking-wider px-7 py-3.5 sm:py-4 rounded-[4px] cursor-pointer transition-all duration-300"
                   >
-                    <Compass className="w-4 h-4 text-[#bc8a5f]" />
+                    <Compass className="w-4 h-4 text-[#C5A059]" />
                     <span>رحلة الحواس والبيانات</span>
                   </button>
                 </div>
 
                 {/* Scroll hint indicator */}
-                <div className="fade-in-element flex flex-col items-center text-[#debfa0]/55 font-sans text-[10px] tracking-[0.3em] uppercase select-none font-bold mt-6 sm:mt-10">
+                <div className="fade-in-element flex flex-col items-center text-[#d4c49a]/55 font-sans text-[10px] tracking-[0.3em] uppercase select-none font-bold mt-6 sm:mt-10">
                   <span>مرر للأسفل لاستكشاف سلالات البن الفريدة بالكامل</span>
-                  <ChevronDown className="w-4 h-4 sm:w-4.5 sm:h-4.5 mt-1.5 sm:mt-2 animate-bounce text-[#bc8a5f]" />
+                  <ChevronDown className="w-4 h-4 sm:w-4.5 sm:h-4.5 mt-1.5 sm:mt-2 animate-bounce text-[#C5A059]" />
                 </div>
 
               </div>
             </div>
 
             {/* Slide 1: SAHWA PRODUCT SLIDE */}
-            <div className="hero-slide-1 absolute inset-0 w-full h-full flex flex-col justify-center items-center px-4 md:px-24 py-8 md:py-20 overflow-hidden bg-[#0d0b09] opacity-0 pointer-events-none">
+            <div className="hero-slide-1 absolute inset-0 w-full h-full flex flex-col justify-center items-center px-4 md:px-24 py-8 md:py-20 overflow-hidden bg-[#0f1e30] opacity-0 pointer-events-none">
               {/* Subtle background glow */}
-              <div className="absolute right-0 top-1/4 w-[400px] h-[400px] bg-[#bc8a5f]/5 rounded-full filter blur-[100px] pointer-events-none z-0"></div>
+              <div className="absolute right-0 top-1/4 w-[400px] h-[400px] bg-[#C5A059]/5 rounded-full filter blur-[100px] pointer-events-none z-0"></div>
               
               <div className="product-slide-inner-1 max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-center relative z-10 will-change-[transform,opacity]">
                 {/* Image column */}
@@ -1244,9 +1242,9 @@ export default function App() {
                       const p = productsData.find(prod => prod.id === 'prod-sahwa');
                       if (p) handleOpenProductOrder(p);
                     }}
-                    className="relative w-full max-w-[280px] sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#bc8a5f]/25 hover:border-[#bc8a5f]/60 bg-[#140f0c]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
+                    className="relative w-full max-w-[280px] sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#C5A059]/25 hover:border-[#C5A059]/60 bg-[#1A2E44]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
                   >
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#bc8a5f]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    <div className="absolute inset-0 bg-gradient-to-tr from-[#C5A059]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                     <div className="w-full h-full rounded-xl overflow-hidden relative">
                       <img 
                         src={luxuryCoffeeCup} 
@@ -1261,33 +1259,33 @@ export default function App() {
 
                 {/* Text column */}
                 <div className="product-reveal-content lg:order-1 text-right flex flex-col items-start lg:items-end px-2 sm:px-0">
-                  <span className="font-mono text-[10px] sm:text-xs text-[#bc8a5f] uppercase tracking-[0.2em] font-bold block mb-1 sm:mb-2">• ٠١ / الفجر والنقاء •</span>
-                  <h2 className="font-sans text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-2 sm:mb-4 flex flex-col sm:flex-row-reverse items-start sm:items-center gap-3 lg:justify-start">
+                  <span className="font-mono text-[10px] sm:text-xs text-[#C5A059] uppercase tracking-[0.2em] font-bold block mb-1 sm:mb-2">• ٠١ / الفجر والنقاء •</span>
+                  <h2 className="font-product text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-2 sm:mb-4 flex flex-col sm:flex-row-reverse items-start sm:items-center gap-3 lg:justify-start">
                     <span>محصول صَحْوَة (Sahwa)</span>
                     <span className="bg-emerald-950/70 text-emerald-400 border border-emerald-500/30 text-[10px] sm:text-xs font-sans font-bold px-3 py-1 rounded-full whitespace-nowrap shadow-md shadow-emerald-950/40">آمن / Safe</span>
                   </h2>
-                  <div className="w-20 sm:w-24 h-1 bg-[#bc8a5f] mb-3 sm:mb-6"></div>
-                  <p className="font-serif text-[#ebd9b4] text-sm sm:text-xl italic mb-3 sm:mb-6">"لِكُلِّ ذِكْرَى حِكَايَةٌ، وَلِكُلِّ حِكَايَةٍ مَذَاقٌ"</p>
-                  <p className="text-[#debfa0]/80 font-sans text-xs sm:text-sm md:text-base leading-relaxed font-light mb-4 sm:mb-8 max-w-xl text-right">
+                  <div className="w-20 sm:w-24 h-1 bg-[#C5A059] mb-3 sm:mb-6"></div>
+                  <p className="font-display text-[#ebd9b4] text-sm sm:text-xl mb-3 sm:mb-6">"للبدايات الحادة.. لليقظة التي تصنع الفرق."</p>
+                  <p className="text-[#d4c49a]/80 font-sans text-xs sm:text-sm md:text-base leading-relaxed font-light mb-4 sm:mb-8 max-w-xl text-right">
                     حبوب بن إثيوبية بركانية فاخرة من مرتفعات يرجاشيف الشاهقة (كاملة أو مطحونة). بداية يومك المفعمة بالطاقة والجمال، المنسقة بدقة فائقة لتثري صباحك بنوتات عطرية منعشة من الياسمين، وعسل النحل العضوي، وحلاوة الخوخ والليمون الفريدة.
                   </p>
-                  <button 
+                  <button
                     onClick={() => {
                       const p = productsData.find(prod => prod.id === 'prod-sahwa');
                       if (p) handleOpenProductOrder(p);
                     }}
-                    className="w-full sm:w-auto bg-[#bc8a5f] hover:bg-[#a77148] hover:shadow-[0_0_20px_rgba(188,138,95,0.4)] active:scale-95 text-neutral-950 font-sans font-bold tracking-wider text-xs px-8 py-3 sm:py-4 rounded-xl cursor-pointer transition-all duration-300 shadow-xl"
+                    className="w-full sm:w-auto bg-[#C5A059] hover:bg-[#F5F1E6] hover:border-[#C5A059]/60 active:scale-95 text-[#1A2E44] font-sans font-bold tracking-wider text-xs px-8 py-3 sm:py-4 rounded-[4px] cursor-pointer transition-all duration-300 shadow-xl border border-[#C5A059]"
                   >
-                    طلب مقتنى صحوة الحصري
+                    اختر رفيق إنجازك القادم
                   </button>
                 </div>
               </div>
             </div>
 
             {/* Slide 2: MALAZ PRODUCT SLIDE */}
-            <div className="hero-slide-2 absolute inset-0 w-full h-full flex flex-col justify-center items-center px-4 md:px-24 py-8 md:py-20 overflow-hidden bg-[#0d0b09] opacity-0 pointer-events-none">
+            <div className="hero-slide-2 absolute inset-0 w-full h-full flex flex-col justify-center items-center px-4 md:px-24 py-8 md:py-20 overflow-hidden bg-[#0f1e30] opacity-0 pointer-events-none">
               {/* Subtle background glow */}
-              <div className="absolute left-0 top-1/4 w-[400px] h-[400px] bg-[#bc8a5f]/5 rounded-full filter blur-[100px] pointer-events-none z-0"></div>
+              <div className="absolute left-0 top-1/4 w-[400px] h-[400px] bg-[#C5A059]/5 rounded-full filter blur-[100px] pointer-events-none z-0"></div>
 
               <div className="product-slide-inner-2 max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-center relative z-10 will-change-[transform,opacity]">
                 {/* Image column */}
@@ -1297,9 +1295,9 @@ export default function App() {
                       const p = productsData.find(prod => prod.id === 'prod-malaz');
                       if (p) handleOpenProductOrder(p);
                     }}
-                    className="relative w-full max-w-[280px] sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#bc8a5f]/25 hover:border-[#bc8a5f]/60 bg-[#140f0c]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
+                    className="relative w-full max-w-[280px] sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#C5A059]/25 hover:border-[#C5A059]/60 bg-[#1A2E44]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
                   >
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#bc8a5f]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    <div className="absolute inset-0 bg-gradient-to-tr from-[#C5A059]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                     <div className="w-full h-full rounded-xl overflow-hidden relative">
                       <img 
                         src={steamingCupLuxury} 
@@ -1314,33 +1312,33 @@ export default function App() {
 
                 {/* Text column */}
                 <div className="product-reveal-content lg:order-2 text-right flex flex-col items-start lg:items-end px-2 sm:px-0">
-                  <span className="font-mono text-[10px] sm:text-xs text-[#bc8a5f] uppercase tracking-[0.2em] font-bold block mb-1 sm:mb-2">• ٠٢ / السلام والسكينة •</span>
-                  <h2 className="font-sans text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-2 sm:mb-4 flex flex-col sm:flex-row-reverse items-start sm:items-center gap-3 lg:justify-start">
+                  <span className="font-mono text-[10px] sm:text-xs text-[#C5A059] uppercase tracking-[0.2em] font-bold block mb-1 sm:mb-2">• ٠٢ / السلام والسكينة •</span>
+                  <h2 className="font-product text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-2 sm:mb-4 flex flex-col sm:flex-row-reverse items-start sm:items-center gap-3 lg:justify-start">
                     <span>محصول مَلَاذ (Malaz)</span>
                     <span className="bg-sky-950/70 text-sky-400 border border-sky-500/30 text-[10px] sm:text-xs font-sans font-bold px-3 py-1 rounded-full whitespace-nowrap shadow-md shadow-sky-950/40">فعال / Effective</span>
                   </h2>
-                  <div className="w-20 sm:w-24 h-1 bg-[#bc8a5f] mb-3 sm:mb-6"></div>
-                  <p className="font-serif text-[#ebd9b4] text-sm sm:text-xl italic mb-3 sm:mb-6">"لِكُلِّ ذِكْرَى حِكَايَةٌ، وَلِكُلِّ حِكَايَةٍ مَذَاقٌ"</p>
-                  <p className="text-[#debfa0]/80 font-sans text-xs sm:text-sm md:text-base leading-relaxed font-light mb-4 sm:mb-8 max-w-xl text-right">
+                  <div className="w-20 sm:w-24 h-1 bg-[#C5A059] mb-3 sm:mb-6"></div>
+                  <p className="font-display text-[#ebd9b4] text-sm sm:text-xl mb-3 sm:mb-6">"مساحتك الخاصة.. حيث يكتمل الإبداع بالهدوء."</p>
+                  <p className="text-[#d4c49a]/80 font-sans text-xs sm:text-sm md:text-base leading-relaxed font-light mb-4 sm:mb-8 max-w-xl text-right">
                     حبوب بن أصيلة من جبال حراز اليمنية الأثرية (كاملة أو مطحونة). ملاذك الآمن للاسترخاء والصفاء بعد تعب اليوم. نكهة غنية ممتلئة القوام تحمل نوتات الكاكاو الفخم، التوابل الشرقية الدافئة، ولمسة الكراميل المكرمل الفاخرة التي تسكن الوجدان.
                   </p>
-                  <button 
+                  <button
                     onClick={() => {
                       const p = productsData.find(prod => prod.id === 'prod-malaz');
                       if (p) handleOpenProductOrder(p);
                     }}
-                    className="w-full sm:w-auto bg-[#bc8a5f] hover:bg-[#a77148] hover:shadow-[0_0_20px_rgba(188,138,95,0.4)] active:scale-95 text-neutral-950 font-sans font-bold tracking-wider text-xs px-8 py-3 sm:py-4 rounded-xl cursor-pointer transition-all duration-300 shadow-xl"
+                    className="w-full sm:w-auto bg-[#C5A059] hover:bg-[#F5F1E6] hover:border-[#C5A059]/60 active:scale-95 text-[#1A2E44] font-sans font-bold tracking-wider text-xs px-8 py-3 sm:py-4 rounded-[4px] cursor-pointer transition-all duration-300 shadow-xl border border-[#C5A059]"
                   >
-                    طلب مقتنى ملاذ الحصري
+                    اختر رفيق إنجازك القادم
                   </button>
                 </div>
               </div>
             </div>
 
             {/* Slide 3: ATHAR PRODUCT SLIDE */}
-            <div className="hero-slide-3 absolute inset-0 w-full h-full flex flex-col justify-center items-center px-4 md:px-24 py-8 md:py-20 overflow-hidden bg-[#0d0b09] opacity-0 pointer-events-none">
+            <div className="hero-slide-3 absolute inset-0 w-full h-full flex flex-col justify-center items-center px-4 md:px-24 py-8 md:py-20 overflow-hidden bg-[#0f1e30] opacity-0 pointer-events-none">
               {/* Subtle background glow */}
-              <div className="absolute right-0 top-1/4 w-[400px] h-[400px] bg-[#bc8a5f]/5 rounded-full filter blur-[100px] pointer-events-none z-0"></div>
+              <div className="absolute right-0 top-1/4 w-[400px] h-[400px] bg-[#C5A059]/5 rounded-full filter blur-[100px] pointer-events-none z-0"></div>
 
               <div className="product-slide-inner-3 max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-center relative z-10 will-change-[transform,opacity]">
                 {/* Image column */}
@@ -1350,9 +1348,9 @@ export default function App() {
                       const p = productsData.find(prod => prod.id === 'prod-athar');
                       if (p) handleOpenProductOrder(p);
                     }}
-                    className="relative w-full max-w-[280px] sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#bc8a5f]/25 hover:border-[#bc8a5f]/60 bg-[#140f0c]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
+                    className="relative w-full max-w-[280px] sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#C5A059]/25 hover:border-[#C5A059]/60 bg-[#1A2E44]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
                   >
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#bc8a5f]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    <div className="absolute inset-0 bg-gradient-to-tr from-[#C5A059]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                     <div className="w-full h-full rounded-xl overflow-hidden relative">
                       <img 
                         src={luxuryCoffeeHero} 
@@ -1367,24 +1365,24 @@ export default function App() {
 
                 {/* Text column */}
                 <div className="product-reveal-content lg:order-1 text-right flex flex-col items-start lg:items-end px-2 sm:px-0">
-                  <span className="font-mono text-[10px] sm:text-xs text-[#bc8a5f] uppercase tracking-[0.2em] font-bold block mb-1 sm:mb-2">• ٠٣ / البقاء والخلود •</span>
-                  <h2 className="font-sans text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-2 sm:mb-4 flex flex-col sm:flex-row-reverse items-start sm:items-center gap-3 lg:justify-start">
+                  <span className="font-mono text-[10px] sm:text-xs text-[#C5A059] uppercase tracking-[0.2em] font-bold block mb-1 sm:mb-2">• ٠٣ / البقاء والخلود •</span>
+                  <h2 className="font-product text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-2 sm:mb-4 flex flex-col sm:flex-row-reverse items-start sm:items-center gap-3 lg:justify-start">
                     <span>محصول أَثَر (Athar)</span>
                     <span className="bg-amber-950/70 text-amber-400 border border-amber-500/30 text-[10px] sm:text-xs font-sans font-bold px-3 py-1 rounded-full whitespace-nowrap shadow-md shadow-amber-950/40">سهل / Easy</span>
                   </h2>
-                  <div className="w-20 sm:w-24 h-1 bg-[#bc8a5f] mb-3 sm:mb-6"></div>
-                  <p className="font-serif text-[#ebd9b4] text-sm sm:text-xl italic mb-3 sm:mb-6">"لِكُلِّ ذِكْرَى حِكَايَةٌ، وَلِكُلِّ حِكَايَةٍ مَذَاقٌ"</p>
-                  <p className="text-[#debfa0]/80 font-sans text-xs sm:text-sm md:text-base leading-relaxed font-light mb-4 sm:mb-8 max-w-xl text-right">
+                  <div className="w-20 sm:w-24 h-1 bg-[#C5A059] mb-3 sm:mb-6"></div>
+                  <p className="font-display text-[#ebd9b4] text-sm sm:text-xl mb-3 sm:mb-6">"بصمة تدوم.. لحكمة النهايات والوصول."</p>
+                  <p className="text-[#d4c49a]/80 font-sans text-xs sm:text-sm md:text-base leading-relaxed font-light mb-4 sm:mb-8 max-w-xl text-right">
                     حبوب بن استثنائية من غابات غوجي البركانية الإثيوبية، معالجة لاهوائياً بطريقة بالغة الدقة (كاملة أو مطحونة). أثر ساحر يدوم ويبقى في ذاكرتك طويلاً، تميزه نوتات الكرز الأسود والزبيب مع حلاوة الشوكولاتة البلجيكية الداكنة والغنية.
                   </p>
-                  <button 
+                  <button
                     onClick={() => {
                       const p = productsData.find(prod => prod.id === 'prod-athar');
                       if (p) handleOpenProductOrder(p);
                     }}
-                    className="w-full sm:w-auto bg-[#bc8a5f] hover:bg-[#a77148] hover:shadow-[0_0_20px_rgba(188,138,95,0.4)] active:scale-95 text-neutral-950 font-sans font-bold tracking-wider text-xs px-8 py-3 sm:py-4 rounded-xl cursor-pointer transition-all duration-300 shadow-xl"
+                    className="w-full sm:w-auto bg-[#C5A059] hover:bg-[#F5F1E6] hover:border-[#C5A059]/60 active:scale-95 text-[#1A2E44] font-sans font-bold tracking-wider text-xs px-8 py-3 sm:py-4 rounded-[4px] cursor-pointer transition-all duration-300 shadow-xl border border-[#C5A059]"
                   >
-                    طلب مقتنى أثر الحصري
+                    اختر رفيق إنجازك القادم
                   </button>
                 </div>
               </div>
@@ -1398,7 +1396,7 @@ export default function App() {
         {/* ========================================================== */}
         <section 
           id="journey"
-          className="py-32 md:py-48 px-6 bg-[#0d0b09] relative overflow-hidden border-b border-[#1c1613]"
+          className="py-32 md:py-48 px-6 bg-[#0f1e30] relative overflow-hidden border-b border-[#253d5a]"
         >
           {/* Subtle Grid and Background Elements */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(188,138,95,0.05)_0%,transparent_60%)] pointer-events-none"></div>
@@ -1407,14 +1405,14 @@ export default function App() {
             
             {/* Header / Intro */}
             <div className="text-center max-w-3xl mx-auto space-y-4">
-              <span className="font-sans text-xs tracking-[0.22em] text-[#bc8a5f] uppercase block font-bold">
+              <span className="font-sans text-xs tracking-[0.22em] text-[#C5A059] uppercase block font-bold">
                 • رِحْلَةُ السُّلَالَةِ وَعِلْمِ التَّذَوُّقِ •
               </span>
-              <h2 className="font-sans text-3xl md:text-5xl font-black text-white leading-tight">
+              <h2 className="font-display text-3xl md:text-5xl font-black text-white leading-tight">
                 التَّحْلِيلُ المَعْرِفِيُّ لِكُلِّ قَطْرَة
               </h2>
-              <div className="w-16 h-px bg-[#bc8a5f] mx-auto my-4"></div>
-              <p className="text-[#debfa0]/70 font-sans text-sm md:text-base leading-relaxed font-light">
+              <div className="w-16 h-px bg-[#C5A059] mx-auto my-4"></div>
+              <p className="text-[#d4c49a]/70 font-sans text-sm md:text-base leading-relaxed font-light">
                 نؤمن في جوريستا بأن التميز نتاج علمٍ كيميائي دقيق وبينات متقاطعة؛ نتبع الأثر الرقمي لحبوب البن من مزارع المرتفعات السحابية إلى كوبك الفخم.
               </p>
             </div>
@@ -1428,28 +1426,28 @@ export default function App() {
                 id="story-step-1-content" 
                 className="lg:col-span-6 space-y-6 text-right order-2 lg:order-1"
               >
-                <div className="inline-flex items-center gap-2 font-mono text-[10px] text-[#bc8a5f] uppercase tracking-widest font-bold">
+                <div className="inline-flex items-center gap-2 font-mono text-[10px] text-[#C5A059] uppercase tracking-widest font-bold">
                   <span>٠١ / صِفْرِيَّةُ المَنْشَأ وَالأَرْث</span>
                 </div>
                 <h3 className="font-sans text-2xl md:text-4xl font-extrabold text-white leading-tight">
                   مَصْفُوفَةُ النُّشُوء وَالبَيَانَاتِ البِيئِيَّة
                 </h3>
-                <p className="text-[#debfa0]/80 font-sans text-sm md:text-base leading-relaxed font-light">
+                <p className="text-[#d4c49a]/80 font-sans text-sm md:text-base leading-relaxed font-light">
                   ندرس المتغيرات البيئية العظمى لمزارع سيدامو على ارتفاع يفوق ٢,٢٠٠ متر. نراقب ملوحة التربة البركانية الغنية بالمعادن، غزارة المتساقطات، ومعدل الرطوبة الكلي الذي يبلغ <strong className="text-[#fdfbf7]">٦٤٪</strong>. هذه البيانات تساهم في نمذجة نمو كرزات البن لضمان تركيز السكريات المعقدة والنوتات العطرية الفريدة.
                 </p>
                 
                 {/* Micro metrics table */}
                 <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#231c17]">
                   <div>
-                    <div className="font-sans text-xs text-[#bc8a5f] font-bold">الارتفاع الموثق</div>
+                    <div className="font-sans text-xs text-[#C5A059] font-bold">الارتفاع الموثق</div>
                     <div className="font-mono text-lg text-white font-semibold mt-1">٢,٣٠٠ م</div>
                   </div>
                   <div>
-                    <div className="font-sans text-xs text-[#bc8a5f] font-bold">نوع التربة</div>
+                    <div className="font-sans text-xs text-[#C5A059] font-bold">نوع التربة</div>
                     <div className="font-mono text-lg text-white font-semibold mt-1">طينية بركانية</div>
                   </div>
                   <div>
-                    <div className="font-sans text-xs text-[#bc8a5f] font-bold">نسبة الكريما</div>
+                    <div className="font-sans text-xs text-[#C5A059] font-bold">نسبة الكريما</div>
                     <div className="font-mono text-lg text-white font-semibold mt-1">٩٠+ SCA</div>
                   </div>
                 </div>
@@ -1459,7 +1457,7 @@ export default function App() {
                 id="story-step-1-img" 
                 className="lg:col-span-6 order-1 lg:order-2"
               >
-                <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border border-[#bc8a5f]/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] aspect-video lg:aspect-[4/3] group">
+                <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border border-[#C5A059]/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] aspect-video lg:aspect-[4/3] group">
                   <img 
                     src={joristaBrandBag} 
                     alt="حقيبة قهوة جوريستا الفاخرة مع شعار مذهب" 
@@ -1480,7 +1478,7 @@ export default function App() {
                 id="story-step-2-img" 
                 className="lg:col-span-6"
               >
-                <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border border-[#bc8a5f]/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] aspect-video lg:aspect-[4/3] group">
+                <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border border-[#C5A059]/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] aspect-video lg:aspect-[4/3] group">
                   <img 
                     src={steamingCupLuxury} 
                     alt="التحميص المتقن" 
@@ -1495,28 +1493,28 @@ export default function App() {
                 id="story-step-2-content" 
                 className="lg:col-span-6 space-y-6 text-right"
               >
-                <div className="inline-flex items-center gap-2 font-mono text-[10px] text-[#bc8a5f] uppercase tracking-widest font-bold">
+                <div className="inline-flex items-center gap-2 font-mono text-[10px] text-[#C5A059] uppercase tracking-widest font-bold">
                   <span>٠٢ / كِيمْيَاءُ التَّفَاعُلِ الحَرَارِيّ</span>
                 </div>
                 <h3 className="font-sans text-2xl md:text-4xl font-extrabold text-white leading-tight">
                   النمذجة التنبؤية لمنحنى التحميص البطيء
                 </h3>
-                <p className="text-[#debfa0]/80 font-sans text-sm md:text-base leading-relaxed font-light">
+                <p className="text-[#d4c49a]/80 font-sans text-sm md:text-base leading-relaxed font-light">
                   التحميص ليس صدفة، بل هو خوارزمية حرارية مضبوطة بدقة بالغة. نقوم بتطوير نماذج تنبؤية تدرس معدل ارتفاع درجة الحرارة للحظات الكيميائية الدقيقة مثل تفاعل ميلارد وتحول السكريات إلى كاراميل معقد. نتحكم في تدفق الهواء الساخن لنبرز المذاق العذب والفاكهي للبن الفاخر دون أدنى مرارة.
                 </p>
                 
                 {/* Micro metrics table */}
                 <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#231c17]">
                   <div>
-                    <div className="font-sans text-xs text-[#bc8a5f] font-bold">معدل الارتفاع (RoR)</div>
+                    <div className="font-sans text-xs text-[#C5A059] font-bold">معدل الارتفاع (RoR)</div>
                     <div className="font-mono text-lg text-white font-semibold mt-1">١٢.٤°م / د</div>
                   </div>
                   <div>
-                    <div className="font-sans text-xs text-[#bc8a5f] font-bold">الدرجة الكلية للتقييم</div>
+                    <div className="font-sans text-xs text-[#C5A059] font-bold">الدرجة الكلية للتقييم</div>
                     <div className="font-mono text-lg text-white font-semibold mt-1">٩٢.٣ نقطة</div>
                   </div>
                   <div>
-                    <div className="font-sans text-xs text-[#bc8a5f] font-bold">زمن التطوير الكلي</div>
+                    <div className="font-sans text-xs text-[#C5A059] font-bold">زمن التطوير الكلي</div>
                     <div className="font-mono text-lg text-white font-semibold mt-1">١٤٪ دقيقة</div>
                   </div>
                 </div>
@@ -1532,28 +1530,28 @@ export default function App() {
                 id="story-step-3-content" 
                 className="lg:col-span-6 space-y-6 text-right order-2 lg:order-1"
               >
-                <div className="inline-flex items-center gap-2 font-mono text-[10px] text-[#bc8a5f] uppercase tracking-widest font-bold">
+                <div className="inline-flex items-center gap-2 font-mono text-[10px] text-[#C5A059] uppercase tracking-widest font-bold">
                   <span>٠٣ / مَعَايِير الاسْتِخْلَاص الكَامِل</span>
                 </div>
                 <h3 className="font-sans text-2xl md:text-4xl font-extrabold text-white leading-tight">
                   لوحة كيمياء الاستخلاص والتحليل الحسي
                 </h3>
-                <p className="text-[#debfa0]/80 font-sans text-sm md:text-base leading-relaxed font-light">
+                <p className="text-[#d4c49a]/80 font-sans text-sm md:text-base leading-relaxed font-light">
                   تكتمل الرحلة بالاستخلاص الفاره عبر الترشيح المتقن. نستخدم مصفوفة تذوق تربط بين درجة حموضة المياه ونسبة المواد الصلبة الذائبة الكلية التي تبلغ <strong className="text-[#fdfbf7]">١.٣٥٪</strong> بمعدل استخلاص مثالي يبلغ <strong className="text-[#fdfbf7]">٢١.٤٪</strong>. لكل فنجان، هناك ميزان مخصص، ومؤقت دقيق، وحرارة ماء مضبوطة بدقة ٩٣.٢ درجة مئوية لإبراز كامل العبق العطري.
                 </p>
                 
                 {/* Micro metrics table */}
                 <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#231c17]">
                   <div>
-                    <div className="font-sans text-xs text-[#bc8a5f] font-bold">حرارة المياه</div>
+                    <div className="font-sans text-xs text-[#C5A059] font-bold">حرارة المياه</div>
                     <div className="font-mono text-lg text-white font-semibold mt-1">٩٣.٢°م</div>
                   </div>
                   <div>
-                    <div className="font-sans text-xs text-[#bc8a5f] font-bold">نسبة المواد الصلبة TDS</div>
+                    <div className="font-sans text-xs text-[#C5A059] font-bold">نسبة المواد الصلبة TDS</div>
                     <div className="font-mono text-lg text-white font-semibold mt-1">١.٣٥٪</div>
                   </div>
                   <div>
-                    <div className="font-sans text-xs text-[#bc8a5f] font-bold">معدل الاستخلاص الكلي</div>
+                    <div className="font-sans text-xs text-[#C5A059] font-bold">معدل الاستخلاص الكلي</div>
                     <div className="font-mono text-lg text-white font-semibold mt-1">٢١.٤٪</div>
                   </div>
                 </div>
@@ -1563,7 +1561,7 @@ export default function App() {
                 id="story-step-3-img" 
                 className="lg:col-span-6 order-1 lg:order-2"
               >
-                <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border border-[#bc8a5f]/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] aspect-video lg:aspect-[4/3] group">
+                <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border border-[#C5A059]/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] aspect-video lg:aspect-[4/3] group">
                   <img 
                     src={joristaPaperCup} 
                     alt="كوب قهوة سفري فاخر مع فاصل كتاب جلدي وقصيدة مذهبة" 
@@ -1586,18 +1584,18 @@ export default function App() {
         {/* ========================================================== */}
         {/* TESTIMONIALS SECTION                                       */}
         {/* ========================================================== */}
-        <section id="testimonials" className="py-24 md:py-32 px-6 bg-[#0a0807] relative">
+        <section id="testimonials" className="py-24 md:py-32 px-6 bg-[#0f1e30] relative">
           <div className="max-w-7xl mx-auto">
             
             {/* Header */}
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="font-sans text-xs tracking-[0.22em] text-[#bc8a5f] uppercase block mb-3 font-bold">
+              <span className="font-sans text-xs tracking-[0.22em] text-[#C5A059] uppercase block mb-3 font-bold">
                 • شهادات خبراء الحواس والتقييم •
               </span>
-              <h2 className="font-sans text-3xl md:text-5xl font-black text-white leading-tight">
+              <h2 className="font-display text-3xl md:text-5xl font-black text-white leading-tight">
                 آراء ذواقة النخبة لقهوة جوريستا
               </h2>
-              <div className="w-12 h-px bg-[#bc8a5f] mx-auto my-5"></div>
+              <div className="w-12 h-px bg-[#C5A059] mx-auto my-5"></div>
             </div>
 
             {/* Testimonials grid */}
@@ -1605,9 +1603,9 @@ export default function App() {
               {testimonialsData.map((t) => (
                 <div 
                   key={t.id} 
-                  className="p-6 md:p-8 rounded-2xl bg-[#0f0c0a] border border-[#2d231b] relative flex flex-col justify-between shadow-2xl group hover:border-[#bc8a5f]/30 transition-all duration-300"
+                  className="p-6 md:p-8 rounded-2xl bg-[#152538] border border-[#253d5a] relative flex flex-col justify-between shadow-2xl group hover:border-[#C5A059]/30 transition-all duration-300"
                 >
-                  <Quote className="w-10 h-10 text-[#bc8a5f]/10 absolute top-6 left-6" />
+                  <Quote className="w-10 h-10 text-[#C5A059]/10 absolute top-6 left-6" />
                   
                   <div className="space-y-4">
                     {/* Stars */}
@@ -1617,14 +1615,14 @@ export default function App() {
                       ))}
                     </div>
                     
-                    <p className="font-sans text-xs md:text-sm text-[#debfa0]/80 leading-relaxed font-light italic">
+                    <p className="font-sans text-xs md:text-sm text-[#d4c49a]/80 leading-relaxed font-light italic">
                       "{t.quote}"
                     </p>
                   </div>
 
-                  <div className="pt-6 border-t border-[#1d1814] mt-6">
+                  <div className="pt-6 border-t border-[#253d5a] mt-6">
                     <h4 className="font-sans font-bold text-white text-sm">{t.name}</h4>
-                    <p className="font-sans text-[10px] text-[#bc8a5f] mt-1 font-semibold leading-relaxed">{t.role}</p>
+                    <p className="font-sans text-[10px] text-[#C5A059] mt-1 font-semibold leading-relaxed">{t.role}</p>
                   </div>
                 </div>
               ))}
@@ -1636,12 +1634,12 @@ export default function App() {
         {/* ========================================================== */}
         {/* FOOTER                                                     */}
         {/* ========================================================== */}
-        <footer id="aroma-footer" className="py-16 bg-[#060504] border-t border-[#1d1814] text-xs text-[#debfa0]/40 font-sans tracking-widest uppercase relative z-10">
+        <footer id="aroma-footer" className="py-16 bg-[#0a1929] border-t border-[#253d5a] text-xs text-[#d4c49a]/40 font-sans tracking-widest uppercase relative z-10">
           <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 items-center gap-8 text-center md:text-right">
             
             <div className="flex items-center justify-center md:justify-start gap-2.5">
-              <div className="w-8 h-8 rounded-full border border-[#bc8a5f]/20 flex items-center justify-center bg-[#130f0c]">
-                <Coffee className="w-4 h-4 text-[#bc8a5f]" />
+              <div className="w-8 h-8 rounded-full border border-[#C5A059]/20 flex items-center justify-center bg-[#1A2E44]">
+                <Coffee className="w-4 h-4 text-[#C5A059]" />
               </div>
               <span className="font-bold text-[#fdfbf7] tracking-normal font-sans">© ٢٠٢٦ مَحامِصُ جُورِيسْتَا الفَاخِرَة لِلقَهْوَة المَخْتَصَّة.</span>
             </div>

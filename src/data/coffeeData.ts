@@ -7,7 +7,6 @@ export const productsData: Product[] = [
     english: "Sahwa Premium Roast",
     description: "حبوب بن فاخرة من مرتفعات يرجاشيف. نوتات ياسمين فواحة، حمضيات منعشة، وحلاوة عسل طبيعي زاهية. ممتازة للترشيح والصب الصباحي.",
     price: "١٤٥ ر.س",
-    category: "beans",
     score: "٩١.٢ SCA",
     rating: 5,
     bgGradient: "from-[#4a2e1b] to-[#1a110a]"
@@ -18,7 +17,6 @@ export const productsData: Product[] = [
     english: "Malaz Premium Roast",
     description: "ملاذك الهادئ من جبال حراز التاريخية باليمن. قوام غني ممتلئ بنكهة الشوكولاتة والكراميل الدافئ والتوابل النادرة. ممتازة للإسبريسو والترشيح الهادئ.",
     price: "١٩٥ ر.س",
-    category: "beans",
     score: "٩٣.٠ SCA",
     rating: 5,
     bgGradient: "from-[#332216] to-[#120d09]"
@@ -29,7 +27,6 @@ export const productsData: Product[] = [
     english: "Athar Premium Roast",
     description: "حبوب بركانية نادرة من وادي غوجي، تخمير لاهوائي معقد. كرز أسود، زبيب مجفف وشوكولاتة بلجيكية تترك أثراً طويلاً لا يُنسى.",
     price: "١٦٥ ر.س",
-    category: "beans",
     score: "٩٢.٥ SCA",
     rating: 4.9,
     bgGradient: "from-[#543b2b] to-[#1c140e]"
