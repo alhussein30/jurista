@@ -2,8 +2,8 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Qashib";
-  src: url("/fonts/Qashib.ttf") format("truetype");
+  font-family: "InkBrushArabic";
+  src: url("/fonts/InkBrushArabic.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -12,7 +12,7 @@
 @theme {
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: "Amiri", Georgia, serif;
-  --font-display: "Qashib", "Amiri", Georgia, serif;
+  --font-display: "InkBrushArabic", "Amiri", Georgia, serif;
   --font-product: "Kufam", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
