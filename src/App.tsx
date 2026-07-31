@@ -37,6 +37,7 @@ import CuratedCollection from './components/CuratedCollection';
 import ProductCustomizationPage from './components/ProductCustomizationPage';
 import AdminDashboard from './components/AdminDashboard';
 import CommentsSection from './components/CommentsSection';
+import CoffeePourAnimation from './components/CoffeePourAnimation';
 
 // Import static data
 import { productsData } from './data/coffeeData';
@@ -1131,6 +1132,11 @@ export default function App() {
                     </span>
                     <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A059] animate-pulse" />
                   </div>
+                </div>
+
+                {/* Coffee Pour Animation */}
+                <div className="fade-in-element mb-6 sm:mb-10 md:mb-14 flex justify-center">
+                  <CoffeePourAnimation />
                 </div>
 
                 {/* Description Subtitle */}
