@@ -661,7 +661,7 @@ export default function App() {
       {/* ========================================================================= */}
       <div id="aroma-main-content" className="relative z-10 overflow-visible">
         
-        <header id="aroma-header" className="fade-in-element relative z-40 bg-[#0f1e30]/70 backdrop-blur-xl border-b border-[#C5A059]/20 shadow-[0_10px_30px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-300 overflow-visible">
+        <header id="aroma-header" className="fade-in-element relative z-40 bg-white/90 backdrop-blur-xl border-b border-[#1A2E44]/10 shadow-[0_2px_12px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-visible">
           <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
             
             {/* Brand Logo */}
@@ -679,13 +679,13 @@ export default function App() {
                 <Coffee className="w-5 h-5 text-[#C5A059]" />
               </div>
               <div className="flex flex-col text-right">
-                <span className="font-display text-base font-black tracking-[0.08em] text-[#fdfbf7] leading-none mb-1">JURISTA</span>
+                <span className="font-display text-base font-black tracking-[0.08em] text-[#1A2E44] leading-none mb-1">JURISTA</span>
                 <span className="font-sans text-[8px] tracking-[0.18em] text-[#C5A059] uppercase font-bold">قهوة السلالات الفاخرة</span>
               </div>
             </div>
 
             {/* Nav links — desktop */}
-            <nav className="hidden md:flex items-center gap-8 text-xs font-sans tracking-widest text-[#d4c49a]/80">
+            <nav className="hidden md:flex items-center gap-8 text-xs font-sans tracking-widest text-[#1A2E44]/70">
               {[
                 { id: 'hero', label: 'الرئيسية' },
                 { id: 'journey', label: 'رحلة الحواس والبيانات' },
@@ -744,7 +744,7 @@ export default function App() {
               ) : (
                 <button
                   onClick={() => setTrackingOpen(true)}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#253d5a] bg-[#1A2E44] text-[#C5A059] hover:border-[#C5A059]/40 transition-all cursor-pointer text-xs font-sans tracking-wide"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#1A2E44]/15 bg-[#F5F1E6] text-[#1A2E44] hover:border-[#C5A059]/40 transition-all cursor-pointer text-xs font-sans tracking-wide"
                 >
                   <Search className="w-3.5 h-3.5" />
                   <span>تتبع طلبك</span>
@@ -756,13 +756,13 @@ export default function App() {
             <div className="flex md:hidden items-center gap-2">
               <button
                 onClick={() => { setTrackingOpen(prev => !prev); setMobileMenuOpen(false); }}
-                className="p-2 rounded-lg border border-[#3f3126] hover:border-[#C5A059]/40 bg-[#1A2E44] text-[#C5A059] transition-all cursor-pointer"
+                className="p-2 rounded-lg border border-[#1A2E44]/15 hover:border-[#C5A059]/40 bg-[#F5F1E6] text-[#1A2E44] transition-all cursor-pointer"
               >
                 <Truck className="w-5 h-5" />
               </button>
               <button
                 onClick={() => { setMobileMenuOpen(prev => !prev); setTrackingOpen(false); }}
-                className="p-2 rounded-lg border border-[#3f3126] hover:border-[#C5A059]/40 bg-[#1A2E44] text-[#C5A059] transition-all cursor-pointer"
+                className="p-2 rounded-lg border border-[#1A2E44]/15 hover:border-[#C5A059]/40 bg-[#F5F1E6] text-[#1A2E44] transition-all cursor-pointer"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>

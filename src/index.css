@@ -10,10 +10,10 @@
 }
 
 @theme {
-  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: "Amiri", Georgia, serif;
+  --font-sans: "InkBrushArabic", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "InkBrushArabic", "Amiri", Georgia, serif;
   --font-display: "InkBrushArabic", "Amiri", Georgia, serif;
-  --font-product: "Kufam", sans-serif;
+  --font-product: "InkBrushArabic", "Kufam", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
   --color-gold-50: #faf6eb;
