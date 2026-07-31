@@ -1196,7 +1196,7 @@ export default function App() {
                       const p = productsData.find(prod => prod.id === 'prod-sahwa');
                       if (p) handleOpenProductOrder(p);
                     }}
-                    className="relative w-full max-w-[280px] sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#C5A059]/25 hover:border-[#C5A059]/60 bg-[#1A2E44]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
+                    className="relative w-full max-w-none sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#C5A059]/25 hover:border-[#C5A059]/60 bg-[#1A2E44]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
                   >
                     <div className="absolute inset-0 bg-gradient-to-tr from-[#C5A059]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                     <div className="w-full h-full rounded-xl overflow-hidden relative">
@@ -1249,7 +1249,7 @@ export default function App() {
                       const p = productsData.find(prod => prod.id === 'prod-malaz');
                       if (p) handleOpenProductOrder(p);
                     }}
-                    className="relative w-full max-w-[280px] sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#C5A059]/25 hover:border-[#C5A059]/60 bg-[#1A2E44]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
+                    className="relative w-full max-w-none sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#C5A059]/25 hover:border-[#C5A059]/60 bg-[#1A2E44]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
                   >
                     <div className="absolute inset-0 bg-gradient-to-tr from-[#C5A059]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                     <div className="w-full h-full rounded-xl overflow-hidden relative">
@@ -1302,7 +1302,7 @@ export default function App() {
                       const p = productsData.find(prod => prod.id === 'prod-athar');
                       if (p) handleOpenProductOrder(p);
                     }}
-                    className="relative w-full max-w-[280px] sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#C5A059]/25 hover:border-[#C5A059]/60 bg-[#1A2E44]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
+                    className="relative w-full max-w-none sm:max-w-md aspect-[16/10] sm:aspect-square p-2 sm:p-3 rounded-2xl border border-[#C5A059]/25 hover:border-[#C5A059]/60 bg-[#1A2E44]/60 backdrop-blur-md shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-[0_25px_60px_rgba(188,138,95,0.15)]"
                   >
                     <div className="absolute inset-0 bg-gradient-to-tr from-[#C5A059]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                     <div className="w-full h-full rounded-xl overflow-hidden relative">
